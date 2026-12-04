@@ -127,12 +127,12 @@ export const COMPANY_DATA = {
         ],
       },
       {
-        id: "arjun-mehta",
-        name: "Arjun Mehta",
+        id: "arjun-akash-mehta",
+        name: "Arjun Akash Mehta",
         role: "Third-Generation Entrepreneur",
         credentials: "Pursuing Civil Engineering",
-        initials: "AM",
-        portrait: null, // Supply verified portrait path when available
+        initials: "AAM",
+        portrait: "assets/leadership/arjun-akash-mehta.jpg",
         bio: [
           "The next generation is stepping into the business with a fresh outlook and a commitment to carry the family's construction legacy forward. Arjun is pursuing civil engineering and represents the emerging third generation of civil-engineering expertise within the family.",
         ],
