@@ -56,7 +56,7 @@ export const SITE_CONFIG = {
     // Optional MP4/WebM architectural film URL for the homepage hero.
     // When empty, the hero renders the verified presentation architectural photography with cinematic motion.
     heroVideoUrl: "",
-    heroVideoPoster: "assets/projects/casa-de-patio/facade-exterior.jpg",
+    heroVideoPoster: "assets/projects/casa-de-patio/architectural-massing.jpg",
   },
 
   integrations: {
