@@ -50,23 +50,23 @@
 }
 
 .hero__brand-display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.65rem, 6.8vw, 5.9rem);
-  line-height: 1.02;
-  letter-spacing: 0.13em;
+  font-size: clamp(2.45rem, 6vw, 5.1rem);
+  line-height: 1.06;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-ivory);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
   text-shadow: 0 12px 36px rgba(15, 22, 18, 0.45);
 }
 
 .hero__brand-tagline {
-  font-family: "Playfair Display", var(--font-serif);
+  font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
-  font-size: clamp(1.35rem, 2.5vw, 2.05rem);
-  letter-spacing: 0.08em;
+  font-size: clamp(1.2rem, 2.15vw, 1.75rem);
+  letter-spacing: 0.12em;
   color: #F4CE52;
   text-shadow: 0 3px 16px rgba(10, 16, 12, 0.72), 0 1px 3px rgba(10, 16, 12, 0.85);
   margin-bottom: 1.15rem;
