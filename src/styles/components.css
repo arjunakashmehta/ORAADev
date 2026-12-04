@@ -50,12 +50,23 @@
   padding: 0.35rem 0.65rem;
   background-color: var(--color-ivory);
   border: 1px solid rgba(34, 69, 43, 0.14);
-  transition: background-color var(--duration-fast) var(--ease-subtle),
+  transition: opacity var(--duration-fast) var(--ease-subtle),
+              visibility var(--duration-fast) var(--ease-subtle),
+              background-color var(--duration-fast) var(--ease-subtle),
               border-color var(--duration-fast) var(--ease-subtle);
+}
+
+.site-header--transparent:not(.is-scrolled) .brand-mark {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .site-header.is-scrolled .brand-mark,
 .site-header--solid .brand-mark {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   background-color: transparent;
   border-color: transparent;
   padding-inline: 0;
