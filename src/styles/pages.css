@@ -32,15 +32,32 @@
   margin-inline: auto;
 }
 
+.hero__logo-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.3rem;
+  margin-bottom: 1.35rem;
+  background-color: rgba(248, 247, 243, 0.95);
+  border: 1px solid rgba(216, 223, 217, 0.85);
+  box-shadow: 0 18px 44px rgba(15, 22, 18, 0.3);
+}
+
+.hero__logo-plaque img {
+  height: clamp(42px, 5.8vh, 58px);
+  width: auto;
+  object-fit: contain;
+}
+
 .hero__brand-display {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(3rem, 7.6vw, 6.5rem);
+  font-size: clamp(2.65rem, 6.8vw, 5.9rem);
   line-height: 1.02;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--color-ivory);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.05rem;
   text-shadow: 0 12px 36px rgba(15, 22, 18, 0.45);
 }
 
@@ -48,18 +65,18 @@
   width: 56px;
   height: 1px;
   background-color: rgba(248, 247, 243, 0.55);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.1rem;
 }
 
 .hero__statement {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(0.92rem, 1.7vw, 1.32rem);
+  font-size: clamp(0.9rem, 1.6vw, 1.28rem);
   line-height: 1.5;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-ivory);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .hero--centered .hero__meta-row {
