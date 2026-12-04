@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Developments — Kothrud &amp; Lullanagar, Pune | ORAA Developers</title>
+  <meta
+    name="description"
+    content="Current commercial complexes by ORAA Developers in Kothrud, Pune and Lullanagar, Pune."
+  />
+  <link rel="icon" type="image/png" href="../../assets/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../../src/styles/base.css" />
+  <link rel="stylesheet" href="../../src/styles/components.css" />
+  <link rel="stylesheet" href="../../src/styles/pages.css" />
+</head>
+<body data-base="../.." data-page="projects" data-header="solid" data-project-name="Commercial Developments (Kothrud & Lullanagar)">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow" data-reveal>Current Commercial Developments</div>
+        <h1 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem;">
+          Commercial Complexes
+        </h1>
+        <p class="lead" data-reveal data-reveal-delay="2" style="max-width:60ch; margin-top:1rem;">
+          Kothrud, Pune &nbsp;•&nbsp; Lullanagar, Pune
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="grid-12">
+          <!-- Kothrud Placeholder -->
+          <article class="col-span-6 project-card" data-reveal>
+            <div class="project-card__media" id="kothrud-plate"></div>
+            <div class="project-card__body">
+              <div class="project-card__location">Kothrud, Pune</div>
+              <h2 class="project-card__title">Kothrud Commercial Complex</h2>
+              <p class="project-card__desc">
+                Current commercial development located in Kothrud, Pune. Individual project title, architectural renders, floor plates, and technical specifications are held as placeholders until formally released.
+              </p>
+              <div class="spec-table" style="margin-top:0.5rem;">
+                <div class="spec-row"><span class="spec-row__key">Classification</span><span class="spec-row__val">Current Commercial Development</span></div>
+                <div class="spec-row"><span class="spec-row__key">RERA Status</span><span class="spec-row__val">To be updated</span></div>
+              </div>
+              <div class="project-card__footer" style="margin-top:1rem;">
+                <a href="#project-enquiry" class="btn-link" data-select-commercial="Commercial — Kothrud, Pune">Enquire on Kothrud →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lullanagar Placeholder -->
+          <article class="col-span-6 project-card" data-reveal data-reveal-delay="1">
+            <div class="project-card__media" id="lullanagar-plate"></div>
+            <div class="project-card__body">
+              <div class="project-card__location">Lullanagar, Pune</div>
+              <h2 class="project-card__title">Lullanagar Commercial Complex</h2>
+              <p class="project-card__desc">
+                Current commercial development located in Lullanagar, Pune. Individual project title, architectural renders, floor plates, and technical specifications are held as placeholders until formally released.
+              </p>
+              <div class="spec-table" style="margin-top:0.5rem;">
+                <div class="spec-row"><span class="spec-row__key">Classification</span><span class="spec-row__val">Current Commercial Development</span></div>
+                <div class="spec-row"><span class="spec-row__key">RERA Status</span><span class="spec-row__val">To be updated</span></div>
+              </div>
+              <div class="project-card__footer" style="margin-top:1rem;">
+                <a href="#project-enquiry" class="btn-link" data-select-commercial="Commercial — Lullanagar, Pune">Enquire on Lullanagar →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--offwhite section--bordered" id="project-enquiry">
+      <div class="container container--narrow">
+        <div class="eyebrow" data-reveal>Commercial Enquiries</div>
+        <h2 class="h2" data-reveal data-reveal-delay="1" style="margin-top:0.85rem; margin-bottom:0.75rem;">
+          Register Commercial Interest
+        </h2>
+        <p class="body-copy" data-reveal data-reveal-delay="2" style="margin-bottom:2rem;">
+          Connect with ORAA Developers for forthcoming architectural briefs and leasing or purchase availability in Kothrud and Lullanagar.
+        </p>
+        <div data-oraa-enquiry-form data-default-project="commercial"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="../../src/scripts/main.js"></script>
+  <script type="module">
+    import { renderArchitecturalPlate } from "../../src/components/plates.js";
+    document.getElementById("kothrud-plate").innerHTML = renderArchitecturalPlate(
+      "Kothrud Commercial Complex",
+      "Kothrud, Pune • Specifications Forthcoming"
+    );
+    document.getElementById("lullanagar-plate").innerHTML = renderArchitecturalPlate(
+      "Lullanagar Commercial Complex",
+      "Lullanagar, Pune • Specifications Forthcoming"
+    );
+
+    document.querySelectorAll("[data-select-commercial]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const select = document.querySelector('#project-enquiry select[name="project"]');
+        if (select) select.value = btn.dataset.selectCommercial;
+      });
+    });
+  </script>
+</body>
+</html>
