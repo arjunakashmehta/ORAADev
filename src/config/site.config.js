@@ -13,6 +13,7 @@ export const SITE_CONFIG = {
   brand: {
     name: "ORAA Developers",
     legalName: "ORAA Developers",
+    brandTagline: "An Aura of its own",
     tagline: "Thoughtful spaces. Considered design. Enduring value.",
     statement: "Creating Landmarks. Building Legacies.",
     pillars: ["Independent", "Design-Led", "Quality-Focused"],

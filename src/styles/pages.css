@@ -57,8 +57,18 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--color-ivory);
-  margin-bottom: 1.05rem;
+  margin-bottom: 0.45rem;
   text-shadow: 0 12px 36px rgba(15, 22, 18, 0.45);
+}
+
+.hero__brand-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+  letter-spacing: 0.08em;
+  color: var(--color-sage-soft);
+  margin-bottom: 1.05rem;
 }
 
 .hero__divider {
