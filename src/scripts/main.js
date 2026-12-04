@@ -67,15 +67,44 @@ function initHeroStage() {
   const slides = stage.querySelectorAll(".hero__slide");
   if (slides.length <= 1) return;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
+  const countEl = document.getElementById("hero-slide-count");
+  const prevBtn = document.getElementById("hero-prev");
+  const nextBtn = document.getElementById("hero-next");
+  const totalStr = String(slides.length).padStart(2, "0");
 
   let index = 0;
-  setInterval(() => {
+  const goTo = (nextIdx) => {
     slides[index].classList.remove("is-active");
-    index = (index + 1) % slides.length;
+    index = (nextIdx + slides.length) % slides.length;
     slides[index].classList.add("is-active");
-  }, 6500);
+    if (countEl) {
+      countEl.textContent = `${String(index + 1).padStart(2, "0")} / ${totalStr}`;
+    }
+  };
+
+  if (countEl) {
+    countEl.textContent = `01 / ${totalStr}`;
+  }
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+  const startAuto = () => {
+    if (reduced) return;
+    clearInterval(timer);
+    timer = setInterval(() => goTo(index + 1), 4000);
+  };
+
+  prevBtn?.addEventListener("click", () => {
+    goTo(index - 1);
+    startAuto();
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    goTo(index + 1);
+    startAuto();
+  });
+
+  startAuto();
 }
 
 function initParallax() {
