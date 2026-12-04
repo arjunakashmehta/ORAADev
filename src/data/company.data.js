@@ -121,7 +121,7 @@ export const COMPANY_DATA = {
         role: "Co-Founder",
         credentials: "M.Com, Gemologist",
         initials: "SAM",
-        portrait: null, // Supply verified portrait path when available
+        portrait: "assets/leadership/sonali-akash-mehta.jpg",
         bio: [
           "Sonali oversees finance and accounts, contributing financial discipline, accountability and oversight to the organisation's operations.",
         ],
