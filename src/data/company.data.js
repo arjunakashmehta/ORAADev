@@ -108,7 +108,7 @@ export const COMPANY_DATA = {
         role: "Founder",
         credentials: "B.E. Civil",
         initials: "APM",
-        portrait: null, // Supply verified portrait path when available — never use AI-generated portraits
+        portrait: "assets/leadership/akash-pravin-mehta.jpg",
         bio: [
           "With over 25 years of experience in construction and real estate, Akash brings civil engineering knowledge, design sensibility and a hands-on understanding of development.",
           "His philosophy centres on intelligent planning, architectural aesthetics, construction quality, innovation and transparent dealings.",
