@@ -201,7 +201,7 @@ function renderFooter() {
             <a href="${resolveUrl("")}" class="footer-brand-plaque" aria-label="ORAA Developers">
               <img src="${resolveUrl("assets/brand/oraa-logo-transparent.png")}" alt="ORAA Developers" width="144" height="48" />
             </a>
-            <p style="font-family:var(--font-serif); font-style:italic; font-weight:700; font-size:1.2rem; color:#F2C94C; margin-bottom:0.45rem;">${SITE_CONFIG.brand.brandTagline}</p>
+            <p style="font-family:var(--font-sans); font-style:normal; font-weight:800; font-size:1rem; letter-spacing:0.1em; color:#F2C94C; margin-bottom:0.55rem;">${SITE_CONFIG.brand.brandTagline}</p>
             <p class="footer-tagline">${SITE_CONFIG.brand.tagline}</p>
             <p class="footer-location">${SITE_CONFIG.brand.location}</p>
           </div>
