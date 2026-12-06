@@ -1,11 +1,7 @@
 /**
- * ORAA DEVELOPERS — Structured Projects Portfolio Data
- * ------------------------------------------------------------
- * Source of Truth: "ORAA Developers Animated Profile Rev 2"
- *
- * Classifications are strictly preserved:
- * - "ORAA Developers Project" / "Current Development" / "Current Commercial Developments"
- * - "Associated Project / Founder Experience" (Zephyr — explicitly NOT an ORAA project)
+ * ORAA DEVELOPERS — Structured Portfolio Data
+ * Preserves exact project details and clear distinction between ORAA projects
+ * and associated founder experience (Zephyr).
  */
 
 export const PROJECTS_DATA = [
@@ -16,40 +12,21 @@ export const PROJECTS_DATA = [
     name: "Casa de Patio",
     location: "Porvorim, North Goa, India",
     shortLocation: "Porvorim, North Goa",
-    classification: "ORAA Developers Project",
+    classification: "ORAA Developers",
     category: "residential",
     isAssociatedFounderExperience: false,
-    featuredOrder: 1,
     summary:
-      "A residential development with a distinctive architectural identity, expressed through warm brickwork, layered forms, generous balconies and a green setting.",
-    architecturalNotes: [
-      "The architectural visual communicates the building's massing, roof profile and relationship between built form and landscape.",
-      "A closer view of the balconies and brick detailing adds a human-scale perspective to the overall architectural story.",
-    ],
-    architecturalCharacter: [
-      "Warm brickwork",
-      "Layered building forms",
-      "Generous balconies",
-      "Relationship between built form and landscape",
-      "Distinctive material expression",
-    ],
-    heroImage: "assets/projects/casa-de-patio/facade-exterior.jpg",
+      "Warm exposed brickwork, layered pitched volumes, and generous shaded balconies anchored within a lush North Goa landscape.",
+    heroImage: "assets/projects/casa-de-patio/architectural-massing.jpg",
     cardImage: "assets/projects/casa-de-patio/architectural-massing.jpg",
     gallery: [
       {
-        src: "assets/projects/casa-de-patio/facade-exterior.jpg",
-        caption: "Exterior facade with warm exposed brickwork, crisp white cantilevered balconies, and green setting",
-        tag: "Site View",
-      },
-      {
         src: "assets/projects/casa-de-patio/architectural-massing.jpg",
-        caption: "Architectural visual communicating massing, pitched roof profile, and stepped brick boundary",
-        tag: "Architectural Visual",
+        caption: "Building massing, pitched roof profile, and stepped brick boundary wall",
       },
       {
         src: "assets/projects/casa-de-patio/balcony-detail.jpg",
-        caption: "Detail view — balconies, recessed loggias, and masonry craftsmanship at human scale",
-        tag: "Detail View / Balconies & Material",
+        caption: "Balcony cantilevers and warm masonry detailing at human scale",
       },
     ],
     specs: {
@@ -57,9 +34,9 @@ export const PROJECTS_DATA = [
       location: "Porvorim, North Goa, India",
       status: "ORAA Developers Project",
       configurations: "Details available upon enquiry",
-      rera: "Details to be updated",
+      rera: "To be updated",
     },
-    brochureUrl: null, // Supply PDF URL when available; UI automatically shows Enquiry option otherwise
+    brochureUrl: null,
   },
 
   {
@@ -69,26 +46,20 @@ export const PROJECTS_DATA = [
     name: "Aagamdarshan – Phase 2",
     location: "Pune, India",
     shortLocation: "Pune",
-    classification: "Current Development",
+    classification: "ORAA Developers · 52 Residences · 2 & 3 BHK",
     category: "residential",
     isAssociatedFounderExperience: false,
-    featuredOrder: 2,
     summary:
-      "A residential condominium development in Pune comprising 52 residential flats across thoughtfully planned 2 BHK and 3 BHK homes.",
-    knownHighlights: [
-      "52 residential flats",
-      "2 & 3 BHK condominiums",
-      "Location: Pune, India",
-    ],
-    heroImage: null, // Architectural placeholder plate rendered until verified project images are supplied
+      "A residential condominium development in Pune comprising 52 thoughtfully proportioned 2 and 3 BHK homes.",
+    heroImage: null,
     cardImage: null,
     gallery: [],
     specs: {
-      typology: "2 & 3 BHK Residential Condominiums",
+      typology: "2 & 3 BHK Condominiums",
       scale: "52 Residential Flats",
       location: "Pune, India",
       status: "Current Development",
-      rera: "MahaRERA details to be updated prior to formal registration announcement",
+      rera: "To be updated prior to formal registration announcement",
     },
     brochureUrl: null,
   },
@@ -97,41 +68,22 @@ export const PROJECTS_DATA = [
     id: "commercial-developments",
     slug: "commercial",
     url: "projects/commercial/",
-    name: "Commercial Developments",
+    name: "Commercial Complexes",
     location: "Kothrud & Lullanagar, Pune",
     shortLocation: "Kothrud & Lullanagar, Pune",
-    classification: "Current Commercial Developments",
+    classification: "ORAA Developers · Commercial",
     category: "commercial",
     isAssociatedFounderExperience: false,
-    featuredOrder: 3,
     summary:
-      "Upcoming commercial complexes positioned in established Pune neighbourhoods — Kothrud and Lullanagar. Individual project titles and architectural specifications will be published upon release.",
-    subProjects: [
-      {
-        id: "commercial-kothrud",
-        title: "Kothrud Commercial Complex",
-        location: "Kothrud, Pune",
-        classification: "Current Commercial Development",
-        summary:
-          "Commercial development planned in Kothrud, Pune. Project name, floor plates, and technical specifications are reserved for upcoming release.",
-      },
-      {
-        id: "commercial-lullanagar",
-        title: "Lullanagar Commercial Complex",
-        location: "Lullanagar, Pune",
-        classification: "Current Commercial Development",
-        summary:
-          "Commercial development planned in Lullanagar, Pune. Project name, floor plates, and technical specifications are reserved for upcoming release.",
-      },
-    ],
+      "Two upcoming commercial developments positioned in established Pune neighbourhoods—Kothrud and Lullanagar.",
     heroImage: null,
     cardImage: null,
     gallery: [],
     specs: {
       typology: "Commercial Complexes",
-      locations: "Kothrud, Pune • Lullanagar, Pune",
+      locations: "Kothrud, Pune · Lullanagar, Pune",
       status: "Current Commercial Developments",
-      rera: "Details to be updated",
+      rera: "To be updated",
     },
     brochureUrl: null,
   },
@@ -143,91 +95,54 @@ export const PROJECTS_DATA = [
     name: "Zephyr",
     location: "Bavdhan, Pune, India",
     shortLocation: "Bavdhan, Pune",
-    classification: "Associated Project / Founder Experience",
+    classification: "Associated Project · Founder Experience",
     category: "associated",
     isAssociatedFounderExperience: true,
-    featuredOrder: 4,
     disclosure:
-      "Zephyr is presented as an associated project within the founder's wider project experience, not as a project completed under ORAA Developers.",
+      "Presented as an associated project within the founder's wider project experience—not developed under ORAA Developers.",
     summary:
-      "An architectural study in façade expression, perforated screens, recessed balconies and the interplay of colour, texture and shadow.",
-    architecturalCharacter: [
-      "Façade expression & perforated screens",
-      "Recessed balconies & geometric relief",
-      "Interplay of colour, texture and shadow",
-      "Vertical composition & distinctive tower profile",
-    ],
-    heroImage: "assets/projects/zephyr/tower-profile.jpg",
+      "An architectural study in perforated terracotta screens, recessed balconies, brick arches, and the interplay of shadow and light.",
+    heroImage: "assets/projects/zephyr/brick-pavilion.jpg",
     cardImage: "assets/projects/zephyr/perforated-facade.jpg",
     gallery: [
       {
         src: "assets/projects/zephyr/perforated-facade.jpg",
-        caption: "Material & Form — perforated terracotta screens and stepped olive fenestration",
-        tag: "Façade Study",
+        caption: "Perforated terracotta screens and stepped olive fenestration",
       },
       {
         src: "assets/projects/zephyr/brick-pavilion.jpg",
-        caption: "Sculptural brick arched colonnade and landscaped canopy pavilion",
-        tag: "Brickwork & Landscape",
+        caption: "Twisted brick colonnade beneath a sloped green roof pavilion",
       },
       {
         src: "assets/projects/zephyr/vertical-elevation.jpg",
-        caption: "Vertical composition — rhythm of perforated screens, shadow, and glass lift core",
-        tag: "Vertical Composition",
+        caption: "Vertical rhythm of perforated screens and central glass lift core",
       },
       {
         src: "assets/projects/zephyr/tower-profile.jpg",
-        caption: "Distinctive tower profile — geometric relief bays and recessed chromatic balconies",
-        tag: "Distinctive Tower Profile",
+        caption: "Geometric relief bays and recessed chromatic balconies",
+      },
+      {
+        src: "assets/hero/arch-11-jaali-light-interior.jpg",
+        caption: "Interior corridor patterned by afternoon light through perforated jaali",
+      },
+      {
+        src: "assets/hero/arch-08-circular-terrace-stair.jpg",
+        caption: "Sculpted terrace stair and circular aperture overlooking Bavdhan",
+      },
+      {
+        src: "assets/hero/arch-01-brick-oculus.jpg",
+        caption: "Circular brick oculus and arched masonry opening",
+      },
+      {
+        src: "assets/hero/arch-03-twisted-brick-courtyard.jpg",
+        caption: "Courtyard amphitheatre framed by twisted brick columns",
       },
     ],
     specs: {
       typology: "Residential Architecture",
       location: "Bavdhan, Pune, India",
-      attribution: "Associated Project — Founder's Wider Project Experience (Not an ORAA Developers Project)",
+      attribution: "Associated Project — Founder Experience (Not an ORAA Developers Project)",
     },
     brochureUrl: null,
-  },
-];
-
-/**
- * Curated fallback gallery sourced strictly from verified presentation photography.
- */
-export const INSTAGRAM_FALLBACK_GALLERY = [
-  {
-    src: "assets/projects/casa-de-patio/facade-exterior.jpg",
-    alt: "Casa de Patio exterior brickwork and balconies in Porvorim, North Goa",
-    caption: "Warm brickwork & generous balconies — Casa de Patio, North Goa.",
-    project: "Casa de Patio",
-  },
-  {
-    src: "assets/projects/casa-de-patio/balcony-detail.jpg",
-    alt: "Close-up of brick masonry and crisp balcony soffits at Casa de Patio",
-    caption: "Human-scale proportion, shadow, and honest masonry detailing.",
-    project: "Casa de Patio",
-  },
-  {
-    src: "assets/projects/zephyr/brick-pavilion.jpg",
-    alt: "Brick arched pavilion under sloped green roof at Zephyr (Associated Project)",
-    caption: "Tactile brick arches & landscaped canopy — Zephyr (Associated Experience).",
-    project: "Zephyr (Associated)",
-  },
-  {
-    src: "assets/projects/casa-de-patio/architectural-massing.jpg",
-    alt: "Architectural massing visual of Casa de Patio in lush green surroundings",
-    caption: "Dialogue between built mass, pitched roofs, and green topography.",
-    project: "Casa de Patio",
-  },
-  {
-    src: "assets/projects/zephyr/perforated-facade.jpg",
-    alt: "Upward view of perforated terracotta screens at Zephyr in Bavdhan, Pune",
-    caption: "Light filtered through perforated screens — Zephyr (Associated Experience).",
-    project: "Zephyr (Associated)",
-  },
-  {
-    src: "assets/projects/zephyr/tower-profile.jpg",
-    alt: "Distinctive tower profile with recessed balconies at Zephyr, Bavdhan, Pune",
-    caption: "Vertical rhythm, geometric relief, and shadow play.",
-    project: "Zephyr (Associated)",
   },
 ];

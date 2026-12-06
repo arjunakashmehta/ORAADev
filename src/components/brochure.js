@@ -19,7 +19,7 @@ export function initBrochures() {
         ? project.brochureUrl
         : `${base}/${project.brochureUrl.replace(/^\/+/, "")}`;
       slot.innerHTML = `
-        <a href="${url}" class="btn btn--primary" download>
+        <a href="${url}" class="btn btn--olive" download>
           Download Project Brochure
         </a>
       `;
@@ -28,10 +28,10 @@ export function initBrochures() {
         document.getElementById("project-enquiry") || document.getElementById("enquiry");
       if (enquiryTarget) {
         slot.innerHTML = `
-          <a href="#${enquiryTarget.id}" class="btn btn--outline" data-request-dossier>
+          <a href="#${enquiryTarget.id}" class="btn btn--ghost" data-request-dossier>
             Request Brochure via Enquiry
           </a>
-          <p style="font-size:0.78rem; color:var(--color-muted); margin-top:0.5rem;">
+          <p style="font-size:0.82rem; color:var(--ink-muted); margin-top:0.6rem;">
             Digital brochure is being finalised. Submit an enquiry to receive the dossier upon release.
           </p>
         `;
@@ -43,7 +43,7 @@ export function initBrochures() {
         });
       } else {
         slot.innerHTML = `
-          <a href="${base}/contact/?project=${encodeURIComponent(project.slug)}&intent=brochure#enquiry" class="btn btn--outline">
+          <a href="${base}/contact/?project=${encodeURIComponent(project.slug)}&intent=brochure#enquiry" class="btn btn--ghost">
             Request Brochure via Enquiry
           </a>
         `;

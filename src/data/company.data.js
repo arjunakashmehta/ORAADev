@@ -1,151 +1,123 @@
 /**
- * ORAA DEVELOPERS — Company, Leadership, Values & Network Data
- * ------------------------------------------------------------
- * Source of Truth: "ORAA Developers Animated Profile Rev 2"
- * All facts, names, qualifications, descriptions, and disclosures
- * match the supplied presentation without fabrication.
+ * ORAA DEVELOPERS — Editorial Company, Legacy, Approach & Leadership Data
+ * Grounded strictly in verified facts from ORAA Developers Animated Profile Rev 2.
  */
 
 export const COMPANY_DATA = {
-  perspective: {
-    eyebrow: "THE ORAA PERSPECTIVE",
-    heading: "Beyond buildings.\nTowards better living.",
-    subheading: "An independent approach to development",
-    paragraphs: [
-      "ORAA Developers is the next chapter in a construction legacy shaped by Akashdeep Construction Pvt. Ltd. With decades of hands-on experience behind us, we are embracing a new generation of ideas, design and ambition.",
-      "ORAA represents a new vision, a contemporary approach and an openness to wider horizons — including international exposure and future collaborations. As the next generation steps forward, we felt the time was right for a new era, a new vision and a new brand: ORAA Developers.",
-      "Independent and design-led, we focus on thoughtful planning, architecture, quality-conscious execution and transparent relationships.",
+  homeIntro: {
+    kicker: "Practice",
+    headline: "Architecture shaped by clarity and permanence.",
+    // Strictly under 50–60 words:
+    body: "Emerging from more than twenty-five years of construction experience associated with Akashdeep Construction Pvt. Ltd., ORAA Developers is an independent, design-led practice in Pune. We create thoughtful residential and commercial environments guided by architectural clarity, disciplined execution, and enduring material permanence.",
+  },
+
+  homeLegacy: {
+    kicker: "Construction Legacy",
+    headline: "Built on twenty-five years of discipline. Directed toward what comes next.",
+    body: "Rooted in the civil-engineering heritage of Akashdeep Construction Pvt. Ltd., ORAA unites seasoned execution with an independent, contemporary perspective—open to wider architectural horizons and built around transparent, accountable relationships.",
+    image: "assets/projects/casa-de-patio/balcony-detail.jpg",
+    imageAlt: "Warm exposed brickwork and cantilevered balcony soffits at Casa de Patio",
+  },
+
+  homePhilosophy: {
+    kicker: "Philosophy",
+    statement: "Design with purpose. Build with care. Deal with integrity.",
+  },
+
+  about: {
+    kicker: "About ORAA",
+    headline: "A new generation of architectural development, grounded in proven execution.",
+    story: [
+      "ORAA Developers marks the next chapter in a construction lineage shaped by Akashdeep Construction Pvt. Ltd. Carrying forward over twenty-five years of hands-on experience through its founder, ORAA was established as an independent practice with a clear architectural focus.",
+      "Where earlier decades forged deep civil-engineering fluency across Pune, ORAA steps forward with contemporary design sensibility, openness to international architectural ideas, and an unwavering attention to spatial proportion and construction detail.",
+      "Our long-term ambition is to build one million square metres of thoughtful homes—measuring progress not by volume alone, but by the quiet permanence of every building we leave behind.",
     ],
-    vision: {
-      label: "OUR VISION",
-      statement:
-        "To set benchmarks in architectural design, construction quality and customer experience.",
-      ambition:
-        "Our long-term ambition is to create one million square metres of world-class homes — continuing to learn, improve and build with purpose.",
-    },
+  },
+
+  approach: {
+    kicker: "Our Approach",
+    headline: "Five principles that govern every drawing, material choice, and commitment.",
     principles: [
-      "Design with purpose.",
-      "Build with care.",
-      "Deal with integrity.",
-    ],
-  },
-
-  legacy: {
-    eyebrow: "OUR LEGACY",
-    heading: "Built on experience.\nDriven by a new vision.",
-    summary:
-      "Emerging from the construction foundation of Akashdeep Construction Pvt. Ltd., ORAA Developers carries forward more than 25 years of construction and real-estate experience through its founder — uniting civil-engineering discipline with an independent, design-led outlook for the next generation.",
-    pillars: [
-      {
-        label: "Continuity",
-        text: "Rooted in decades of hands-on construction and real-estate experience shaped through Akashdeep Construction Pvt. Ltd.",
-      },
-      {
-        label: "Independence",
-        text: "An independent development practice guided by thoughtful planning, architectural sensitivity, and transparent dealings.",
-      },
-      {
-        label: "Next Generation",
-        text: "Stepping forward with fresh ideas, contemporary design ambition, and openness to wider architectural horizons.",
-      },
-    ],
-  },
-
-  philosophy: {
-    eyebrow: "OUR PHILOSOPHY",
-    heading: "Thoughtful by design.\nPurposeful by nature.",
-    intro:
-      "Every decision at ORAA Developers is anchored in five foundational values that balance architectural ambition with enduring real-world utility.",
-    marquee: [
-      "Architectural Excellence",
-      "Quality",
-      "Transparency & Trust",
-      "Thoughtful Development",
-      "Long-Term Value",
-    ],
-    values: [
       {
         number: "01",
-        title: "Value for Money",
+        title: "Architecture with intent.",
         description:
-          "Intelligent space planning, functional layouts and durable construction intended to reduce wasted area and avoidable maintenance costs.",
+          "We begin with climate, daylight, massing, and tactile materials rather than superficial ornament—crafting elevations and thresholds that age gracefully.",
+        image: "assets/projects/casa-de-patio/architectural-massing.jpg",
+        alt: "Casa de Patio architectural massing in green terrain",
       },
       {
         number: "02",
-        title: "Simplicity",
+        title: "Intelligent planning.",
         description:
-          "We handle complexity behind the scenes so spaces, systems, customer experience and business dealings remain straightforward.",
+          "Functional proportions and well-considered circulation eliminate wasted area, maximise natural ventilation, and lower long-term maintenance.",
+        image: "assets/hero/arch-11-jaali-light-interior.jpg",
+        alt: "Interior corridor shaped by perforated screen daylight",
       },
       {
         number: "03",
-        title: "Innovation",
+        title: "Quality in execution.",
         description:
-          "Constant experimentation in design, construction and products to improve ease of use, comfort, functionality and value.",
+          "Civil-engineering rigour guides every structural slab, masonry joint, and finish—bringing construction discipline to contemporary design.",
+        image: "assets/projects/casa-de-patio/balcony-detail.jpg",
+        alt: "Close-up of brick masonry and crisp balcony soffit detailing",
       },
       {
         number: "04",
-        title: "Ethical Business Practices",
+        title: "Transparency in relationships.",
         description:
-          "Integrity in every dealing, document and commitment. Honesty and accountability are non-negotiable.",
+          "We handle complexity behind the scenes so documentation, timelines, and client conversations remain straightforward, honest, and accountable.",
+        image: "assets/projects/zephyr/brick-pavilion.jpg",
+        alt: "Brick arched colonnade and landscaped pavilion (Zephyr — Associated Experience)",
       },
       {
         number: "05",
-        title: "Customer First",
+        title: "A long-term perspective.",
         description:
-          "Understanding expectations, honouring commitments and keeping customer satisfaction central to every decision.",
+          "Guided by our ambition to shape one million square metres of enduring homes, every decision weighs how a building will serve residents decades from now.",
+        image: "assets/hero/arch-08-circular-terrace-stair.jpg",
+        alt: "Sculpted concrete staircase and circular terrace aperture",
       },
     ],
   },
 
-  leadership: {
-    eyebrow: "LEADERSHIP",
-    heading: "Experience guided by vision.",
-    subheading: "Experience guided by design and discipline",
-    members: [
-      {
-        id: "akash-pravin-mehta",
-        name: "Akash Pravin Mehta",
-        role: "Founder",
-        credentials: "B.E. Civil",
-        initials: "APM",
-        portrait: "assets/leadership/akash-pravin-mehta.jpg",
-        bio: [
-          "With over 25 years of experience in construction and real estate, Akash brings civil engineering knowledge, design sensibility and a hands-on understanding of development.",
-          "His philosophy centres on intelligent planning, architectural aesthetics, construction quality, innovation and transparent dealings.",
-          "He believes good development is measured not only by the finished building, but also by the care and integrity behind every decision.",
-        ],
-      },
-      {
-        id: "sonali-akash-mehta",
-        name: "Mrs. Sonali Akash Mehta",
-        role: "Co-Founder",
-        credentials: "M.Com, Gemologist",
-        initials: "SAM",
-        portrait: "assets/leadership/sonali-akash-mehta.jpg",
-        bio: [
-          "Sonali oversees finance and accounts, contributing financial discipline, accountability and oversight to the organisation's operations.",
-        ],
-      },
-      {
-        id: "arjun-akash-mehta",
-        name: "Arjun Akash Mehta",
-        role: "Third-Generation Entrepreneur",
-        credentials: "Pursuing Civil Engineering",
-        initials: "AAM",
-        portrait: "assets/leadership/arjun-akash-mehta.jpg",
-        bio: [
-          "The next generation is stepping into the business with a fresh outlook and a commitment to carry the family's construction legacy forward. Arjun is pursuing civil engineering and represents the emerging third generation of civil-engineering expertise within the family.",
-        ],
-      },
-    ],
-  },
+  leadership: [
+    {
+      id: "akash-pravin-mehta",
+      name: "Akash Pravin Mehta",
+      role: "Founder",
+      credentials: "B.E. Civil",
+      portrait: "assets/leadership/akash-pravin-mehta.jpg",
+      bio: [
+        "With over 25 years of experience in construction and real estate, Akash brings civil-engineering rigour, architectural sensibility, and hands-on development leadership.",
+        "His work centres on intelligent planning, honest materiality, and the belief that lasting development is measured by the integrity behind every decision.",
+      ],
+    },
+    {
+      id: "sonali-akash-mehta",
+      name: "Mrs. Sonali Akash Mehta",
+      role: "Co-Founder",
+      credentials: "M.Com, Gemologist",
+      portrait: "assets/leadership/sonali-akash-mehta.jpg",
+      bio: [
+        "Sonali oversees finance and accounts, anchoring the organisation with financial discipline, operational clarity, and steady governance.",
+      ],
+    },
+    {
+      id: "arjun-akash-mehta",
+      name: "Arjun Akash Mehta",
+      role: "Third-Generation Entrepreneur",
+      credentials: "Pursuing Civil Engineering",
+      portrait: "assets/leadership/arjun-akash-mehta.jpg",
+      bio: [
+        "Representing the emerging third generation within the family's construction heritage, Arjun brings a contemporary perspective alongside ongoing civil-engineering training.",
+      ],
+    },
+  ],
 
   network: {
-    eyebrow: "OUR COLLABORATORS",
-    heading: "Our Professional Network",
-    subheading: "The people who support the work",
     disclaimer:
-      "The consultants and advisors below form ORAA Developers' external professional network and collaborators, not employees. Professional names and affiliations are reproduced as supplied.",
+      "External consultants and advisors who collaborate with ORAA Developers—reproduced as supplied, not as employees.",
     groups: [
       {
         category: "Architects",
@@ -181,10 +153,8 @@ export const COMPANY_DATA = {
   },
 
   earlierExperience: {
-    eyebrow: "AN EXPERIENCE BUILT OVER GENERATIONS",
-    heading: "Selected Earlier Project Experience",
     disclosure:
-      "Earlier projects are presented as part of the founder's family and associated-business experience, not as a claim that every project was undertaken by ORAA Developers.",
+      "Selected earlier projects associated with the founder's family and associated businesses—presented as background experience, not as projects undertaken by ORAA Developers.",
     projects: [
       { name: "Aagamdarshan", location: "Katraj, Pune" },
       { name: "Revanjali Apartment", location: "Mitramandal Colony, Pune" },

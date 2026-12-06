@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact &amp; Site Visit | ORAA Developers — Pune, India</title>
+  <title>Contact — ORAA Developers</title>
   <meta
     name="description"
-    content="Contact ORAA Developers in Pune, India. Submit a project enquiry or schedule a private site visit."
+    content="Contact ORAA Developers in Pune, India for residential and commercial project enquiries or private site visits."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/base.css" />
   <link rel="stylesheet" href="../src/styles/components.css" />
@@ -21,54 +21,38 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <section class="page-hero">
+    <section class="page-lead">
       <div class="container">
-        <div class="eyebrow" data-reveal>Connect With ORAA</div>
-        <h1 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem; max-width:18ch;">
-          Let’s create something enduring.
-        </h1>
-        <p class="lead" data-reveal data-reveal-delay="2" style="max-width:60ch; margin-top:1rem;">
-          Reach out for project enquiries, architectural dossiers, or to arrange a private site visit with our team.
-        </p>
-      </div>
-    </section>
-
-    <!-- Contact Channels + Enquiry Form -->
-    <section class="section section--ivory" id="enquiry">
-      <div class="container">
-        <div class="grid-12" style="align-items:start;">
-          <div class="col-span-4" data-reveal>
-            <div class="eyebrow">Direct Channels</div>
-            <h2 class="h3" style="margin-top:0.8rem; margin-bottom:1.25rem;">ORAA Developers</h2>
-            <div class="spec-table" id="contact-details-table"></div>
-          </div>
-
-          <div class="col-span-8" data-reveal data-reveal-delay="1">
-            <div style="background:var(--color-surface); border:1px solid var(--color-sage-border); padding:clamp(1.75rem, 3.5vw, 2.75rem);">
-              <div class="eyebrow" style="margin-bottom:0.75rem;">Project Enquiry</div>
-              <h2 class="h2" style="margin-bottom:0.6rem;">Send an Enquiry</h2>
-              <p class="body-copy" style="margin-bottom:1.75rem;">
-                Share your contact details and project of interest below.
-              </p>
-              <div data-oraa-enquiry-form></div>
-            </div>
-          </div>
+        <div class="page-lead__inner" data-reveal>
+          <div class="kicker">Contact</div>
+          <h1 class="h1 page-lead__title">Conversations, enquiries, and private visits.</h1>
+          <p class="lead">Pune, India · By appointment.</p>
         </div>
       </div>
     </section>
 
-    <!-- Dedicated Site Visit Booking Form -->
-    <section class="section section--offwhite section--bordered" id="site-visit">
-      <div class="container container--narrow">
-        <div class="eyebrow" data-reveal>Private Walkthrough</div>
-        <h2 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.85rem; margin-bottom:0.75rem;">
-          Book a Site Visit
-        </h2>
-        <p class="lead" data-reveal data-reveal-delay="2" style="margin-bottom:2rem;">
-          Select your preferred date, time window, and project to schedule an appointment.
-        </p>
-        <div style="background:var(--color-surface); border:1px solid var(--color-sage-border); padding:clamp(1.75rem, 3.5vw, 2.75rem);" data-reveal data-reveal-delay="2">
-          <div data-oraa-visit-form></div>
+    <section class="band band--ivory band--rule" id="enquiry">
+      <div class="container">
+        <div class="arch-grid" style="align-items:start;">
+          <div class="span-4" data-reveal>
+            <div class="kicker" style="margin-bottom:1.25rem;">Details</div>
+            <div class="spec-list" id="contact-details-slot"></div>
+          </div>
+
+          <div class="span-8" data-reveal data-reveal-delay="1">
+            <div class="contact-tabs" role="tablist" aria-label="Enquiry type">
+              <button type="button" class="contact-tab is-active" role="tab" aria-selected="true" data-tab="enquiry">Project Enquiry</button>
+              <button type="button" class="contact-tab" role="tab" aria-selected="false" data-tab="visit">Book a Site Visit</button>
+            </div>
+
+            <div id="panel-enquiry" role="tabpanel">
+              <div data-oraa-enquiry-form></div>
+            </div>
+
+            <div id="panel-visit" role="tabpanel" hidden>
+              <div data-oraa-visit-form></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -84,38 +68,64 @@
     document.addEventListener("DOMContentLoaded", () => {
       const { contact, instagram } = SITE_CONFIG;
       const wa = getWhatsAppContext();
-      const table = document.getElementById("contact-details-table");
+      const slot = document.getElementById("contact-details-slot");
 
-      table.innerHTML = `
-        <div class="spec-row">
-          <span class="spec-row__key">Location</span>
-          <span class="spec-row__val">${contact.officeAddress}</span>
+      slot.innerHTML = `
+        <div class="spec-item">
+          <span class="spec-item__key">Location</span>
+          <span class="spec-item__val">${contact.officeAddress}</span>
         </div>
-        <div class="spec-row">
-          <span class="spec-row__key">Appointments</span>
-          <span class="spec-row__val">${contact.officeHours}</span>
+        <div class="spec-item">
+          <span class="spec-item__key">Hours</span>
+          <span class="spec-item__val">${contact.officeHours}</span>
         </div>
-        <div class="spec-row">
-          <span class="spec-row__key">Telephone</span>
-          <span class="spec-row__val">${contact.phoneDisplay ? `<a href="tel:${contact.phoneHref}">${contact.phoneDisplay}</a>` : "To be updated in site configuration"}</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-row__key">Email</span>
-          <span class="spec-row__val">${contact.email ? `<a href="mailto:${contact.email}">${contact.email}</a>` : "To be updated in site configuration"}</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-row__key">WhatsApp</span>
-          <span class="spec-row__val">${
+        ${
+          contact.phoneDisplay
+            ? `<div class="spec-item"><span class="spec-item__key">Telephone</span><span class="spec-item__val"><a href="tel:${contact.phoneHref}">${contact.phoneDisplay}</a></span></div>`
+            : ""
+        }
+        ${
+          contact.email
+            ? `<div class="spec-item"><span class="spec-item__key">Email</span><span class="spec-item__val"><a href="mailto:${contact.email}">${contact.email}</a></span></div>`
+            : ""
+        }
+        <div class="spec-item">
+          <span class="spec-item__key">WhatsApp</span>
+          <span class="spec-item__val">${
             wa.configured
-              ? `<a href="${wa.url}" target="_blank" rel="noopener noreferrer" class="btn-link">Message on WhatsApp →</a>`
-              : `<button type="button" class="btn-link" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;" data-open-whatsapp-modal>Preview WhatsApp Enquiry →</button>`
+              ? `<a href="${wa.url}" target="_blank" rel="noopener noreferrer" class="text-action">Message on WhatsApp →</a>`
+              : `<button type="button" class="text-action" data-open-whatsapp-modal>Direct enquiry preview →</button>`
           }</span>
         </div>
-        <div class="spec-row">
-          <span class="spec-row__key">Instagram</span>
-          <span class="spec-row__val">${instagram.profileUrl ? `<a href="${instagram.profileUrl}" target="_blank" rel="noopener noreferrer">${instagram.handle || "Instagram Profile"}</a>` : "Profile link pending configuration"}</span>
-        </div>
+        ${
+          instagram.profileUrl
+            ? `<div class="spec-item"><span class="spec-item__key">Instagram</span><span class="spec-item__val"><a href="${instagram.profileUrl}" target="_blank" rel="noopener noreferrer">${instagram.handle || "Profile"}</a></span></div>`
+            : ""
+        }
       `;
+
+      const tabs = document.querySelectorAll(".contact-tab");
+      const enquiryPanel = document.getElementById("panel-enquiry");
+      const visitPanel = document.getElementById("panel-visit");
+
+      const switchTab = (target) => {
+        tabs.forEach((t) => {
+          const active = t.dataset.tab === target;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        enquiryPanel.hidden = target !== "enquiry";
+        visitPanel.hidden = target !== "visit";
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+      });
+
+      if (window.location.hash === "#site-visit") {
+        switchTab("visit");
+      }
+
       initScrollReveals();
     });
   </script>

@@ -132,7 +132,7 @@ function mountEnquiryForm(container) {
       </div>
 
       <div>
-        <button type="submit" class="btn btn--primary">Submit Enquiry</button>
+        <button type="submit" class="btn btn--olive">Submit Enquiry</button>
       </div>
 
       <div class="form-status" hidden aria-live="polite"></div>
@@ -238,7 +238,7 @@ function mountSiteVisitForm(container) {
       </div>
 
       <div>
-        <button type="submit" class="btn btn--primary">Request Site Visit</button>
+        <button type="submit" class="btn btn--olive">Request Site Visit</button>
       </div>
 
       <div class="form-status" hidden aria-live="polite"></div>
@@ -363,7 +363,7 @@ async function handleSubmission({
         <strong>Unable to Deliver ${escapeHtml(typeLabel)}</strong>
         <p style="margin-top:0.35rem;">We could not reach the configured submission service (${escapeHtml(err.message)}). Your entered details have been preserved below so nothing is lost.</p>
         <div class="form-status__actions">
-          <button type="button" class="btn btn--outline" data-copy-summary>Copy Details</button>
+          <button type="button" class="btn btn--ghost" data-copy-summary>Copy Details</button>
         </div>
       `;
       bindCopySummary(statusBox, summaryText);
@@ -389,11 +389,11 @@ async function handleSubmission({
     <p style="margin-top:0.4rem;">
       Your ${escapeHtml(typeLabel.toLowerCase())} passed validation, <strong>however no automated email or CRM endpoint is currently configured in <code>src/config/site.config.js</code></strong>, so this form has not been automatically transmitted.
     </p>
-    <pre style="margin-top:0.75rem; padding:0.85rem; background:#FFFFFF; border:1px solid var(--color-sage-border); white-space:pre-wrap; font-family:var(--font-sans); font-size:0.82rem;">${escapeHtml(summaryText)}</pre>
+    <pre style="margin-top:0.75rem; padding:0.9rem; background:var(--bg-ivory); border:1px solid var(--rule-hairline); white-space:pre-wrap; font-family:var(--font-sans); font-size:0.82rem;">${escapeHtml(summaryText)}</pre>
     <div class="form-status__actions">
-      <button type="button" class="btn btn--outline" data-copy-summary>Copy Formatted Summary</button>
-      ${waCustomUrl ? `<a href="${waCustomUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Send via WhatsApp</a>` : ""}
-      ${mailtoUrl ? `<a href="${mailtoUrl}" class="btn btn--primary">Open in Email Client</a>` : ""}
+      <button type="button" class="btn btn--ghost" data-copy-summary>Copy Formatted Summary</button>
+      ${waCustomUrl ? `<a href="${waCustomUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--olive">Send via WhatsApp</a>` : ""}
+      ${mailtoUrl ? `<a href="${mailtoUrl}" class="btn btn--olive">Open in Email Client</a>` : ""}
     </div>
   `;
   bindCopySummary(statusBox, summaryText);

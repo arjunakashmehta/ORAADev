@@ -1,7 +1,6 @@
 /**
  * ORAA DEVELOPERS — Global Runtime Entry
- * Initializes shared layout, motion reveals, hero cinema playback,
- * parallax, brochures, forms, and lightbox.
+ * Restrained reveal animations, calm hero cross-dissolve, forms, brochures, lightbox.
  */
 
 import { SITE_CONFIG } from "../config/site.config.js";
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initLayout();
   initScrollReveals();
   initHeroStage();
-  initParallax();
   initForms();
   initBrochures();
   initLightbox();
@@ -39,7 +37,7 @@ export function initScrollReveals() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
   );
 
   targets.forEach((el) => observer.observe(el));
@@ -57,7 +55,7 @@ function initHeroStage() {
       ? `${base}/${SITE_CONFIG.media.heroVideoPoster}`
       : "";
     stage.innerHTML = `
-      <video class="hero__video" autoplay muted loop playsinline poster="${poster}">
+      <video class="hero__video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" autoplay muted loop playsinline poster="${poster}">
         <source src="${videoUrl}" type="video/mp4" />
       </video>
     `;
@@ -65,25 +63,24 @@ function initHeroStage() {
   }
 
   const slides = stage.querySelectorAll(".hero__slide");
+  const dots = document.querySelectorAll(".hero__dot");
+  const captionEl = document.getElementById("hero-caption");
   if (slides.length <= 1) return;
 
-  const countEl = document.getElementById("hero-slide-count");
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
-  const totalStr = String(slides.length).padStart(2, "0");
-
   let index = 0;
-  const goTo = (nextIdx) => {
+  const activate = (next) => {
     slides[index].classList.remove("is-active");
-    index = (nextIdx + slides.length) % slides.length;
+    dots[index]?.classList.remove("is-active");
+    index = (next + slides.length) % slides.length;
     slides[index].classList.add("is-active");
-    if (countEl) {
-      countEl.textContent = `${String(index + 1).padStart(2, "0")} / ${totalStr}`;
+    dots[index]?.classList.add("is-active");
+    if (captionEl) {
+      captionEl.textContent = slides[index].dataset.caption || "";
     }
   };
 
-  if (countEl) {
-    countEl.textContent = `01 / ${totalStr}`;
+  if (captionEl) {
+    captionEl.textContent = slides[0].dataset.caption || "";
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,48 +88,15 @@ function initHeroStage() {
   const startAuto = () => {
     if (reduced) return;
     clearInterval(timer);
-    timer = setInterval(() => goTo(index + 1), 4000);
+    timer = setInterval(() => activate(index + 1), 5500);
   };
 
-  prevBtn?.addEventListener("click", () => {
-    goTo(index - 1);
-    startAuto();
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    goTo(index + 1);
-    startAuto();
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      activate(i);
+      startAuto();
+    });
   });
 
   startAuto();
-}
-
-function initParallax() {
-  const items = document.querySelectorAll("[data-parallax]");
-  if (!items.length) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let ticking = false;
-  const update = () => {
-    const vh = window.innerHeight;
-    items.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const progress = (vh - rect.top) / (vh + rect.height);
-      const offset = (progress - 0.5) * 28;
-      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.04)`;
-    });
-    ticking = false;
-  };
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
 }

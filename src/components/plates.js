@@ -1,57 +1,49 @@
 /**
- * ORAA DEVELOPERS — Architectural Placeholder Plates & Reusable Project Cards
+ * ORAA DEVELOPERS — Borderless Architectural Plates & Project Figures
  */
 
 export function renderArchitecturalPlate(title, subtitle) {
   return `
-    <div class="arch-plate" role="img" aria-label="${title} — Architectural illustration placeholder">
-      <svg class="arch-plate__svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="20" y="34" width="110" height="90" stroke="#22452B" stroke-width="1.2"/>
-        <rect x="130" y="18" width="130" height="106" stroke="#22452B" stroke-width="1.2"/>
-        <line x1="10" y1="124" x2="270" y2="124" stroke="#22452B" stroke-width="1.5"/>
-        <line x1="42" y1="54" x2="108" y2="54" stroke="#647067" stroke-width="0.9"/>
-        <line x1="42" y1="74" x2="108" y2="74" stroke="#647067" stroke-width="0.9"/>
-        <line x1="42" y1="94" x2="108" y2="94" stroke="#647067" stroke-width="0.9"/>
-        <line x1="154" y1="40" x2="236" y2="40" stroke="#647067" stroke-width="0.9"/>
-        <line x1="154" y1="62" x2="236" y2="62" stroke="#647067" stroke-width="0.9"/>
-        <line x1="154" y1="84" x2="236" y2="84" stroke="#647067" stroke-width="0.9"/>
-        <line x1="195" y1="18" x2="195" y2="124" stroke="#C1CBC3" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <div class="arch-plate" role="img" aria-label="${title} — Architectural elevation study">
+      <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="10" y1="104" x2="270" y2="104" stroke="#1E201D" stroke-width="1"/>
+        <rect x="28" y="34" width="96" height="70" stroke="#4A5741" stroke-width="0.9"/>
+        <rect x="136" y="18" width="116" height="86" stroke="#4A5741" stroke-width="0.9"/>
+        <line x1="48" y1="54" x2="104" y2="54" stroke="#82847C" stroke-width="0.7"/>
+        <line x1="48" y1="74" x2="104" y2="74" stroke="#82847C" stroke-width="0.7"/>
+        <line x1="158" y1="42" x2="230" y2="42" stroke="#82847C" stroke-width="0.7"/>
+        <line x1="158" y1="64" x2="230" y2="64" stroke="#82847C" stroke-width="0.7"/>
+        <line x1="158" y1="84" x2="230" y2="84" stroke="#82847C" stroke-width="0.7"/>
       </svg>
-      <div class="arch-plate__label">${title}</div>
+      <div class="arch-plate__title">${title}</div>
       <div class="arch-plate__sub">${subtitle}</div>
     </div>
   `;
 }
 
-export function renderProjectCard(project, base = ".", options = {}) {
-  const { wide = false } = options;
+export function renderProjectFigure(project, base = ".", variant = "") {
   const imgUrl = project.cardImage ? `${base}/${project.cardImage}` : "";
   const detailUrl = `${base}/${project.url}`;
-  const isAssoc = project.isAssociatedFounderExperience;
+  const mediaMod = variant === "tall" ? "project-figure__media--tall" : "";
 
   return `
-    <article class="project-card ${wide ? "project-card--featured-wide" : ""}" data-reveal>
-      <a href="${detailUrl}" class="project-card__media" aria-label="Explore ${project.name}">
+    <article class="project-figure" data-reveal>
+      <a href="${detailUrl}" class="project-figure__media ${mediaMod}" aria-label="${project.name}">
         ${
           imgUrl
             ? `<img src="${imgUrl}" alt="${project.name} — ${project.shortLocation}" loading="lazy" />`
-            : renderArchitecturalPlate(project.name, "Architectural renders & photography forthcoming")
+            : renderArchitecturalPlate(project.name, project.classification)
         }
-        <span class="project-card__badge ${isAssoc ? "project-card__badge--associated" : ""}">
-          ${project.classification}
-        </span>
       </a>
-      <div class="project-card__body">
-        <div class="project-card__location">${project.location}</div>
-        <h3 class="project-card__title">${project.name}</h3>
-        <p class="project-card__desc">${project.summary}</p>
-        ${
-          project.disclosure
-            ? `<p class="project-card__disclosure">${project.disclosure}</p>`
-            : ""
-        }
-        <div class="project-card__footer">
-          <a href="${detailUrl}" class="btn-link">Explore Project →</a>
+      <div class="project-figure__meta">
+        <div class="project-figure__top">
+          <h3 class="project-figure__title"><a href="${detailUrl}">${project.name}</a></h3>
+          <span class="project-figure__loc">${project.location}</span>
+        </div>
+        <div class="project-figure__tag">${project.classification}</div>
+        <p class="project-figure__summary">${project.summary}</p>
+        <div style="margin-top:0.55rem;">
+          <a href="${detailUrl}" class="text-action">View project →</a>
         </div>
       </div>
     </article>

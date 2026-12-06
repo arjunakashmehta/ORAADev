@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us | ORAA Developers — Legacy, Vision &amp; Leadership</title>
+  <title>About ORAA — ORAA Developers</title>
   <meta
     name="description"
-    content="Learn about ORAA Developers — an independent, design-led real estate developer in Pune emerging from the construction legacy of Akashdeep Construction Pvt. Ltd."
+    content="The origins, independent identity, leadership, and long-term ambition of ORAA Developers in Pune, emerging from Akashdeep Construction Pvt. Ltd."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/base.css" />
   <link rel="stylesheet" href="../src/styles/components.css" />
@@ -21,88 +21,54 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <section class="page-hero">
+    <section class="page-lead">
       <div class="container">
-        <div class="eyebrow" data-reveal>The ORAA Perspective</div>
-        <h1 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem; max-width:18ch;">
-          An independent approach to development.
-        </h1>
-        <p class="lead" data-reveal data-reveal-delay="2" style="max-width:64ch; margin-top:1.1rem;">
-          ORAA Developers is the next chapter in a construction legacy shaped by Akashdeep Construction Pvt. Ltd. — built on experience and driven by a new generation of design and ambition.
-        </p>
+        <div class="page-lead__inner" data-reveal>
+          <div class="kicker">About ORAA</div>
+          <h1 class="h1 page-lead__title" id="about-headline"></h1>
+        </div>
       </div>
     </section>
 
-    <!-- Story & Vision -->
-    <section class="section section--ivory">
+    <!-- ORIGINS, INDEPENDENT IDENTITY & AMBITION -->
+    <section class="band band--ivory band--rule">
       <div class="container">
-        <div class="intro-split">
-          <div class="intro-copy">
-            <div class="eyebrow" data-reveal>Our Story</div>
-            <h2 class="h2" data-reveal data-reveal-delay="1">Beyond buildings. Towards better living.</h2>
-            <p class="body-copy" data-reveal data-reveal-delay="2">
-              With decades of hands-on experience behind us, we are embracing a new generation of ideas, design and ambition. ORAA represents a new vision, a contemporary approach and an openness to wider horizons — including international exposure and future collaborations.
-            </p>
-            <p class="body-copy" data-reveal data-reveal-delay="2">
-              As the next generation steps forward, we felt the time was right for a new era, a new vision and a new brand: ORAA Developers. Independent and design-led, we focus on thoughtful planning, architecture, quality-conscious execution and transparent relationships.
-            </p>
-            <div class="intro-copy__ambition" data-reveal data-reveal-delay="3">
-              <div class="intro-copy__ambition-label">Our Vision</div>
-              <p class="body-copy" style="color:var(--color-forest-deep);">
-                To set benchmarks in architectural design, construction quality and customer experience. Our long-term ambition is to create one million square metres of world-class homes — continuing to learn, improve and build with purpose.
-              </p>
-            </div>
+        <div class="arch-grid" style="align-items:start;">
+          <div class="span-6" data-reveal>
+            <div id="about-story-paragraphs" style="display:flex; flex-direction:column; gap:1.35rem;"></div>
           </div>
-
-          <div class="intro-visual" data-reveal data-reveal-delay="1">
-            <div class="intro-visual__frame">
-              <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio architectural massing by ORAA Developers" loading="lazy" />
+          <div class="span-6" data-reveal data-reveal-delay="1">
+            <div style="overflow:hidden; aspect-ratio:4/3; background:var(--bg-stone);">
+              <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio by ORAA Developers" style="width:100%; height:100%; object-fit:cover;" />
             </div>
-            <div class="intro-visual__caption">
-              <span>Casa de Patio — Porvorim, North Goa</span>
-              <span>ORAA Developers Project</span>
-            </div>
+            <p style="margin-top:0.85rem; font-size:0.84rem; color:var(--ink-muted);">
+              Casa de Patio, Porvorim, North Goa — ORAA Developers
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Leadership -->
-    <section class="section section--offwhite section--bordered">
+    <!-- LEADERSHIP -->
+    <section class="band band--stone">
       <div class="container">
-        <div class="eyebrow" data-reveal>Leadership</div>
-        <h2 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem; margin-bottom:2.5rem;">
-          Experience guided by vision.
-        </h2>
-        <div class="leadership-grid" id="about-leadership-grid"></div>
-      </div>
-    </section>
-
-    <!-- Professional Network -->
-    <section class="section section--ivory section--bordered">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <div class="eyebrow" data-reveal>Our Collaborators</div>
-            <h2 class="h2" data-reveal data-reveal-delay="1" style="margin-top:0.85rem;">Our Professional Network</h2>
-          </div>
-          <p class="body-copy" data-reveal data-reveal-delay="2" style="max-width:52ch;">
-            Independent architects, structural consultants, landscape designers, and legal advisors who collaborate with ORAA. Presented as external professional partners, not employees.
-          </p>
+        <div style="margin-bottom:clamp(2.5rem, 5vw, 4rem);" data-reveal>
+          <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
+          <h2 class="h1">Experience guided by design and discipline.</h2>
         </div>
-        <div class="network-grid" id="about-network-grid"></div>
+        <div class="leadership-spread" id="about-leadership-spread"></div>
       </div>
     </section>
 
-    <!-- Earlier Experience -->
-    <section class="section section--offwhite section--bordered">
+    <!-- PROFESSIONAL NETWORK -->
+    <section class="band band--ivory">
       <div class="container">
-        <div class="eyebrow" data-reveal>An Experience Built Over Generations</div>
-        <h2 class="h2" data-reveal data-reveal-delay="1" style="margin-top:0.85rem;">Selected Earlier Project Experience</h2>
-        <p class="body-copy" data-reveal data-reveal-delay="2" style="max-width:68ch; margin-top:0.75rem;">
-          Earlier projects are presented as part of the founder’s family and associated-business experience, not as a claim that every project was undertaken by ORAA Developers.
-        </p>
-        <div class="archive-grid" id="about-earlier-grid"></div>
+        <div style="margin-bottom:2rem;" data-reveal>
+          <div class="kicker" style="margin-bottom:0.75rem;">Collaborators</div>
+          <h2 class="h2" style="margin-bottom:0.75rem;">Professional Network</h2>
+          <p class="prose" style="max-width:60ch;" id="network-disclaimer"></p>
+        </div>
+        <div class="network-columns" id="about-network-cols"></div>
       </div>
     </section>
   </main>
@@ -115,45 +81,39 @@
     import { initScrollReveals } from "../src/scripts/main.js";
 
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("about-leadership-grid").innerHTML = COMPANY_DATA.leadership.members
+      document.getElementById("about-headline").textContent = COMPANY_DATA.about.headline;
+
+      document.getElementById("about-story-paragraphs").innerHTML = COMPANY_DATA.about.story
+        .map((p, idx) => `<p class="${idx === 0 ? "lead" : "prose"}">${p}</p>`)
+        .join("");
+
+      document.getElementById("about-leadership-spread").innerHTML = COMPANY_DATA.leadership
         .map(
-          (m) => `
-        <article class="leader-card" data-reveal>
-          <div class="leader-card__frame">
-            ${
-              m.portrait
-                ? `<img src="../${m.portrait}" alt="${m.name}" loading="lazy" />`
-                : `<div class="leader-card__monogram" aria-hidden="true">${m.initials}</div>
-                   <div class="leader-card__portrait-note">Portrait to be updated</div>`
-            }
+          (m, idx) => `
+        <article class="leader-portrait" data-reveal data-reveal-delay="${idx}">
+          <div class="leader-portrait__frame">
+            <img src="../${m.portrait}" alt="${m.name} — ${m.role}" loading="lazy" />
           </div>
-          <div class="leader-card__body">
-            <div class="leader-card__role">${m.role} &nbsp;|&nbsp; ${m.credentials}</div>
-            <h3 class="leader-card__name">${m.name}</h3>
-            <div class="leader-card__bio">${m.bio.map((p) => `<p>${p}</p>`).join("")}</div>
+          <div class="leader-portrait__role">${m.role} · ${m.credentials}</div>
+          <h3 class="leader-portrait__name">${m.name}</h3>
+          <div class="leader-portrait__bio">
+            ${m.bio.map((b) => `<p>${b}</p>`).join("")}
           </div>
         </article>
       `
         )
         .join("");
 
-      document.getElementById("about-network-grid").innerHTML = COMPANY_DATA.network.groups
+      document.getElementById("network-disclaimer").textContent = COMPANY_DATA.network.disclaimer;
+
+      document.getElementById("about-network-cols").innerHTML = COMPANY_DATA.network.groups
         .map(
           (g) => `
         <div data-reveal>
-          <div class="network-col__title">${g.category}</div>
-          <ul class="network-list">${g.names.map((n) => `<li>${n}</li>`).join("")}</ul>
-        </div>
-      `
-        )
-        .join("");
-
-      document.getElementById("about-earlier-grid").innerHTML = COMPANY_DATA.earlierExperience.projects
-        .map(
-          (item) => `
-        <div class="archive-item" data-reveal>
-          <div class="archive-item__name">${item.name}</div>
-          <div class="archive-item__loc">${item.location}</div>
+          <div class="network-col__heading">${g.category}</div>
+          <ul class="network-col__items">
+            ${g.names.map((n) => `<li>${n}</li>`).join("")}
+          </ul>
         </div>
       `
         )

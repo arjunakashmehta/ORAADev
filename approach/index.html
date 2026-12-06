@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Approach — ORAA Developers</title>
+  <meta
+    name="description"
+    content="The five architectural and development principles guiding ORAA Developers: intent, intelligent planning, execution quality, transparency, and a long-term perspective."
+  />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <link rel="stylesheet" href="../src/styles/pages.css" />
+</head>
+<body data-base=".." data-page="approach" data-header="solid">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-lead">
+      <div class="container">
+        <div class="page-lead__inner" data-reveal>
+          <div class="kicker">Our Approach</div>
+          <h1 class="h1 page-lead__title" id="approach-headline"></h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--ivory" style="padding-top:0;">
+      <div class="container">
+        <div class="approach-list" id="approach-principles-list"></div>
+      </div>
+    </section>
+
+    <section class="band band--olive">
+      <div class="container">
+        <div class="philosophy-statement" data-reveal>
+          <div class="kicker">Perspective</div>
+          <blockquote class="philosophy-statement__quote">
+            “Good development is measured not only by the finished building, but by the care behind every decision.”
+          </blockquote>
+          <a href="../projects/" class="text-action">Explore our portfolio →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script type="module" src="../src/scripts/main.js"></script>
+  <script type="module">
+    import { COMPANY_DATA } from "../src/data/company.data.js";
+    import { initScrollReveals } from "../src/scripts/main.js";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("approach-headline").textContent = COMPANY_DATA.approach.headline;
+
+      document.getElementById("approach-principles-list").innerHTML = COMPANY_DATA.approach.principles
+        .map(
+          (p) => `
+        <article class="approach-item" data-reveal>
+          <div>
+            <div class="approach-item__num">${p.number}</div>
+            <h2 class="h2" style="margin-bottom:1rem;">${p.title}</h2>
+            <p class="prose" style="max-width:46ch;">${p.description}</p>
+          </div>
+          <div class="approach-item__media">
+            <img src="../${p.image}" alt="${p.alt}" loading="lazy" />
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>

@@ -2,88 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Philosophy | ORAA Developers — Core Values &amp; Principles</title>
-  <meta
-    name="description"
-    content="Explore ORAA Developers' philosophy and five core values: Value for Money, Simplicity, Innovation, Ethical Business Practices, and Customer First."
-  />
-  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../src/styles/tokens.css" />
-  <link rel="stylesheet" href="../src/styles/base.css" />
-  <link rel="stylesheet" href="../src/styles/components.css" />
-  <link rel="stylesheet" href="../src/styles/pages.css" />
+  <meta http-equiv="refresh" content="0; url=../approach/" />
+  <title>Our Approach — ORAA Developers</title>
+  <link rel="canonical" href="../approach/" />
 </head>
-<body data-base=".." data-page="philosophy" data-header="solid">
-  <div id="site-header-mount"></div>
-
-  <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow" data-reveal>Our Philosophy</div>
-        <h1 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem; max-width:18ch;">
-          Thoughtful by design.<br />
-          Purposeful by nature.
-        </h1>
-        <p class="lead" data-reveal data-reveal-delay="2" style="max-width:62ch; margin-top:1.1rem;">
-          Independent, design-led, and quality-focused — our principles guide every architectural drawing, material choice, and client conversation.
-        </p>
-      </div>
-    </section>
-
-    <section class="section section--ivory">
-      <div class="container">
-        <div class="values-list" id="philosophy-values-list"></div>
-
-        <div class="principles-strip" data-reveal>
-          <div class="principle-item">Design with purpose.</div>
-          <div class="principle-item">Build with care.</div>
-          <div class="principle-item">Deal with integrity.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--forest">
-      <div class="container">
-        <div class="cta-band" data-reveal>
-          <div class="eyebrow">Ambition &amp; Purpose</div>
-          <h2 class="h1">One million square metres of world-class homes.</h2>
-          <p class="lead">
-            To set benchmarks in architectural design, construction quality and customer experience — continuing to learn, improve and build with purpose.
-          </p>
-          <div class="cta-band__actions">
-            <a href="../projects/" class="btn btn--ivory">Explore Projects</a>
-            <a href="../contact/" class="btn btn--outline-ivory">Speak With Us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div id="site-footer-mount"></div>
-
-  <script type="module" src="../src/scripts/main.js"></script>
-  <script type="module">
-    import { COMPANY_DATA } from "../src/data/company.data.js";
-    import { initScrollReveals } from "../src/scripts/main.js";
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("philosophy-values-list").innerHTML = COMPANY_DATA.philosophy.values
-        .map(
-          (v) => `
-        <div class="value-row" data-reveal>
-          <div class="value-row__num">${v.number}</div>
-          <h2 class="value-row__title">${v.title}</h2>
-          <p class="value-row__desc">${v.description}</p>
-        </div>
-      `
-        )
-        .join("");
-      initScrollReveals();
-    });
-  </script>
+<body>
+  <script>window.location.replace("../approach/");</script>
+  <p>Redirecting to <a href="../approach/">Our Approach</a>…</p>
 </body>
 </html>

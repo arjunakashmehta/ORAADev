@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects Portfolio | ORAA Developers — Pune &amp; North Goa</title>
+  <title>Projects — ORAA Developers</title>
   <meta
     name="description"
-    content="Explore ORAA Developers' residential and commercial projects including Casa de Patio in Porvorim, North Goa, Aagamdarshan Phase 2 in Pune, and commercial complexes in Kothrud and Lullanagar."
+    content="Architectural portfolio of ORAA Developers — Casa de Patio in North Goa, Aagamdarshan Phase 2 and commercial complexes in Pune, alongside associated experience Zephyr."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/base.css" />
   <link rel="stylesheet" href="../src/styles/components.css" />
@@ -21,51 +21,47 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <section class="page-hero">
+    <section class="page-lead">
       <div class="container">
-        <div class="eyebrow" data-reveal>Portfolio</div>
-        <h1 class="h1" data-reveal data-reveal-delay="1" style="margin-top:0.9rem; max-width:18ch;">
-          Spaces that leave a lasting impression.
-        </h1>
-        <p class="lead" data-reveal data-reveal-delay="2" style="max-width:62ch; margin-top:1.1rem;">
-          A considered portfolio spanning boutique residential architecture, urban condominium living, and upcoming commercial spaces — clearly distinguished from associated and earlier family-business projects.
-        </p>
-      </div>
-    </section>
-
-    <section class="section section--ivory">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <div class="eyebrow" data-reveal>ORAA Developers</div>
-            <h2 class="h2" data-reveal data-reveal-delay="1" style="margin-top:0.8rem;">Current Developments</h2>
-          </div>
-        </div>
-        <div class="projects-grid" id="portfolio-oraa-grid"></div>
-
-        <div class="associated-band">
-          <div class="associated-band__header" data-reveal>
-            <div class="eyebrow">Associated Project / Founder Experience</div>
-            <h2 class="h2" style="margin-top:0.85rem;">Zephyr — Bavdhan, Pune</h2>
-            <p class="associated-band__note">
-              Zephyr is presented as an associated project within the founder’s wider project experience, not as a project completed under ORAA Developers.
-            </p>
-          </div>
-          <div class="projects-grid" id="portfolio-associated-grid"></div>
+        <div class="page-lead__inner" data-reveal>
+          <div class="kicker">Portfolio</div>
+          <h1 class="h1 page-lead__title">Spaces shaped with restraint, proportion, and permanence.</h1>
+          <p class="lead">
+            Current developments by ORAA Developers are presented distinctly from associated and earlier family-business work.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section section--offwhite section--bordered">
+    <!-- ORAA DEVELOPERS PORTFOLIO -->
+    <section class="band band--ivory band--rule">
       <div class="container">
-        <div class="eyebrow" data-reveal>An Experience Built Over Generations</div>
-        <h2 class="h2" data-reveal data-reveal-delay="1" style="margin-top:0.85rem;">
-          Selected Earlier Project Experience
-        </h2>
-        <p class="body-copy" data-reveal data-reveal-delay="2" style="max-width:68ch; margin-top:0.75rem;">
-          Earlier projects are presented as part of the founder’s family and associated-business experience, not as a claim that every project was undertaken by ORAA Developers.
+        <div class="kicker" style="margin-bottom:3rem;" data-reveal>ORAA Developments</div>
+        <div class="portfolio-stack" id="projects-oraa-stack"></div>
+      </div>
+    </section>
+
+    <!-- ASSOCIATED PROJECT (ZEPHYR) -->
+    <section class="band band--stone">
+      <div class="container">
+        <div class="kicker" style="margin-bottom:1rem;" data-reveal>Founder's Wider Experience</div>
+        <h2 class="h2" style="margin-bottom:0.85rem;" data-reveal>Associated Architectural Work</h2>
+        <p class="prose" style="max-width:62ch; margin-bottom:3rem;" data-reveal>
+          Zephyr is presented as an associated project within the founder’s wider project experience—not as a development completed under ORAA Developers.
         </p>
-        <div class="archive-grid" id="portfolio-earlier-grid"></div>
+        <div class="portfolio-stack" id="projects-associated-stack"></div>
+      </div>
+    </section>
+
+    <!-- EARLIER PROJECT LEDGER -->
+    <section class="band band--ivory band--rule">
+      <div class="container">
+        <div data-reveal>
+          <div class="kicker" style="margin-bottom:0.85rem;">Archive</div>
+          <h2 class="h2" style="margin-bottom:0.75rem;">Selected Earlier Experience</h2>
+          <p class="prose" style="max-width:64ch;" id="earlier-disclosure"></p>
+        </div>
+        <div class="ledger-grid" id="projects-earlier-ledger"></div>
       </div>
     </section>
   </main>
@@ -76,38 +72,71 @@
   <script type="module">
     import { PROJECTS_DATA } from "../src/data/projects.data.js";
     import { COMPANY_DATA } from "../src/data/company.data.js";
-    import { renderProjectCard } from "../src/components/plates.js";
+    import { renderArchitecturalPlate } from "../src/components/plates.js";
     import { initScrollReveals } from "../src/scripts/main.js";
 
     document.addEventListener("DOMContentLoaded", () => {
-      const oraaGrid = document.getElementById("portfolio-oraa-grid");
-      const assocGrid = document.getElementById("portfolio-associated-grid");
-      const earlierGrid = document.getElementById("portfolio-earlier-grid");
+      const oraaStack = document.getElementById("projects-oraa-stack");
+      const assocStack = document.getElementById("projects-associated-stack");
+      const ledger = document.getElementById("projects-earlier-ledger");
+      const disclosure = document.getElementById("earlier-disclosure");
 
-      if (oraaGrid) {
-        oraaGrid.innerHTML = PROJECTS_DATA
+      const renderRow = (p, idx) => {
+        const rev = idx % 2 === 1 ? "portfolio-row--reverse" : "";
+        const imgUrl = p.cardImage ? `../${p.cardImage}` : "";
+        return `
+          <article class="portfolio-row ${rev}" data-reveal>
+            <a href="../${p.url}" class="portfolio-row__media" aria-label="${p.name}">
+              ${
+                imgUrl
+                  ? `<img src="${imgUrl}" alt="${p.name} — ${p.shortLocation}" loading="lazy" />`
+                  : renderArchitecturalPlate(p.name, p.classification)
+              }
+            </a>
+            <div class="portfolio-row__body">
+              <div class="kicker">${p.classification}</div>
+              <h2 class="h2"><a href="../${p.url}">${p.name}</a></h2>
+              <div class="project-figure__loc">${p.location}</div>
+              <p class="prose">${p.summary}</p>
+              <div style="margin-top:0.5rem;">
+                <a href="../${p.url}" class="text-action">Explore project →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+
+      if (oraaStack) {
+        oraaStack.innerHTML = PROJECTS_DATA
           .filter((p) => !p.isAssociatedFounderExperience)
-          .map((p, i) => renderProjectCard(p, "..", { wide: i === 0 }))
+          .map(renderRow)
           .join("");
       }
-      if (assocGrid) {
-        assocGrid.innerHTML = PROJECTS_DATA
+
+      if (assocStack) {
+        assocStack.innerHTML = PROJECTS_DATA
           .filter((p) => p.isAssociatedFounderExperience)
-          .map((p) => renderProjectCard(p, "..", { wide: true }))
+          .map(renderRow)
           .join("");
       }
-      if (earlierGrid) {
-        earlierGrid.innerHTML = COMPANY_DATA.earlierExperience.projects
+
+      if (disclosure) {
+        disclosure.textContent = COMPANY_DATA.earlierExperience.disclosure;
+      }
+
+      if (ledger) {
+        ledger.innerHTML = COMPANY_DATA.earlierExperience.projects
           .map(
             (item) => `
-          <div class="archive-item" data-reveal>
-            <div class="archive-item__name">${item.name}</div>
-            <div class="archive-item__loc">${item.location}</div>
+          <div data-reveal>
+            <div class="ledger-item__name">${item.name}</div>
+            <div class="ledger-item__loc">${item.location}</div>
           </div>
         `
           )
           .join("");
       }
+
       initScrollReveals();
     });
   </script>
