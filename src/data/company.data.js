@@ -1,37 +1,36 @@
 /**
- * ORAA DEVELOPERS — Verified Brand Positioning, Story, Vision, Values & Leadership
+ * ORAA DEVELOPERS — Verified Brand Positioning, Metrics, Vision, Values & Leadership
  * Positioning: Independent real estate development and construction company (Pune, India)
  */
 
 export const COMPANY_DATA = {
-  pillars: [
+  metrics: [
     {
-      label: "01 · Experience",
-      title: "Over 25 Years in Construction & Real Estate",
-      copy: "Grounded in civil engineering, site execution, and founder-associated experience shaped by Akashdeep Construction Pvt. Ltd.",
+      eyebrow: "Foundation",
+      figure: "25+ Years",
+      desc: "Founder-associated construction experience shaped by Akashdeep Construction Pvt. Ltd.",
     },
     {
-      label: "02 · Values",
-      title: "Decisions Guided by Integrity & Value",
-      copy: "Intelligent space planning, straightforward dealings, practical innovation, and customer-first accountability on every project.",
+      eyebrow: "Long-Term Ambition",
+      figure: "1,000,000 <em>sq. m.</em>",
+      desc: "Targeted future creation of world-class homes anchored in quality and integrity.",
     },
     {
-      label: "03 · Ambition",
-      title: "One Million Sq. Metres Long-Term Target",
-      copy: "Building a disciplined real estate development company with the long-term ambition to create one million square metres of world-class homes.",
+      eyebrow: "Active Footprint",
+      figure: "Pune & North Goa",
+      desc: "Residential condominiums and commercial developments across high-conviction sites.",
     },
   ],
 
   about: {
-    kicker: "About ORAA",
+    kicker: "Origin, Legacy & Vision",
     headlineHtml:
-      'Rooted in <span class="type-accent">construction experience.</span> Built as an independent developer.',
+      'Built on <span class="type-accent">Akashdeep’s legacy.</span> Independent in vision.',
     summary:
-      "ORAA Developers is an independent real estate development and construction company based in Pune, representing the next chapter of a legacy shaped by Akashdeep Construction Pvt. Ltd. Combining over twenty-five years of founder-associated building experience with a new-generation outlook, ORAA focuses on disciplined planning, construction quality, commercial clarity, and enduring customer relationships.",
+      "Emerging from a 25-year construction foundation with Akashdeep Construction Pvt. Ltd., ORAA Developers operates independently with next-generation discipline across Pune and North Goa.",
     story: [
-      "ORAA Developers is an independent real estate development and construction company based in Pune, India. It represents the next chapter of a construction legacy shaped by Akashdeep Construction Pvt. Ltd., uniting more than twenty-five years of founder-associated experience with a contemporary outlook and broader growth ambitions.",
-      "With the next generation stepping forward, ORAA was established as an independent brand with its own direction—committed to civil-engineering rigour, thoughtful planning, commercially sound execution, and an openness to international exposure and future collaborations.",
-      "Our focus extends beyond finishing structures: we build transparent relationships with homebuyers, landowners, consultants, and associates while steadily raising benchmarks in development practice.",
+      "ORAA Developers is an independent real estate development and construction company in Pune, building upon over twenty-five years of founder-associated experience shaped by Akashdeep Construction Pvt. Ltd.",
+      "With the next generation stepping forward, ORAA unites civil-engineering rigour, commercial clarity, and openness to international collaborations—committed to setting enduring standards in development practice.",
     ],
   },
 
@@ -45,62 +44,60 @@ export const COMPANY_DATA = {
     ambitionUnit: "sq. m.",
     ambitionLabel: "Long-Term Development Ambition",
     ambitionText:
-      "Our long-term ambition is to create one million square metres of world-class homes—measured over time by construction integrity, genuine customer value, and accountable growth.",
+      "Our long-term goal is to create one million square metres of world-class homes—achieved steadily through build integrity and genuine buyer value.",
     experienceNumber: "25+",
     experienceUnit: "Years",
     experienceLabel: "Founder-Associated Construction Experience",
     principles: [
       "High standards in construction quality",
       "Developments built to stand the test of time",
-      "Genuine long-term value for customers",
       "Practical construction methods and useful technology",
       "A professionally disciplined organisation",
-      "International exposure and future collaborations",
+      "Accountability and integrity in every relationship",
+      "Openness to international exposure and collaborations",
     ],
   },
 
   legacy: {
     kicker: "Our Legacy",
     headlineHtml:
-      'Over twenty-five years of <span class="type-accent">engineering discipline</span> behind a new chapter.',
-    body: "Emerging from the construction foundation of Akashdeep Construction Pvt. Ltd., ORAA carries forward decades of civil engineering knowledge, site supervision, and residential and commercial delivery across Pune. Rather than resting on past work, this foundation equips ORAA to execute contemporary developments with technical confidence and clear commercial accountability.",
+      'Twenty-five years of <span class="type-accent">engineering discipline</span> behind a new chapter.',
+    body: "Carrying forward decades of residential and commercial execution across Pune from Akashdeep Construction Pvt. Ltd., ORAA applies civil-engineering rigour and direct site accountability to every contemporary project.",
     image: "assets/projects/casa-de-patio/balcony-detail.jpg",
-    imageAlt: "Exposed brickwork and structural balcony execution at Casa de Patio",
+    imageAlt: "Warm brickwork and cantilevered balcony execution at Casa de Patio",
   },
 
   values: {
     kicker: "Our Core Values",
     headlineHtml:
-      'The principles behind <span class="type-accent">every development decision.</span>',
+      'Five principles guiding <span class="type-accent">every decision.</span>',
     intro:
-      "At ORAA Developers, our five core values are practical operating standards that govern how we plan layouts, select materials, structure documentation, and work with every stakeholder.",
+      "Practical standards that govern how we plan layouts, select materials, structure documentation, and honour commitments.",
     items: [
       {
         number: "01",
         title: "Value for Money",
-        belief: "Value is not determined by selling price alone—it is determined by what a customer receives in return.",
-        summary: "Intelligent space planning, durable materials, and practical layouts that eliminate wasted area and avoidable maintenance.",
+        belief: "Determined by what a buyer receives in return, never selling price alone.",
+        summary: "Efficient layouts, durable materials, and practical engineering that lower long-term maintenance.",
         decisions: [
           "Intelligent space planning and functional layouts",
-          "Avoiding unnecessary expenditure",
-          "Selecting durable, appropriate construction materials",
-          "Reducing avoidable long-term maintenance costs",
-          "Balancing quality, practicality, and affordability",
+          "Durable construction materials over superficial spend",
+          "Lower avoidable long-term maintenance costs",
+          "Balanced quality, practicality, and affordability",
         ],
         image: "assets/projects/casa-de-patio/architectural-massing.jpg",
-        alt: "Casa de Patio residential development showing efficient massing and layout",
+        alt: "Casa de Patio residential development showing efficient massing",
       },
       {
         number: "02",
         title: "Simplicity",
-        belief: "The best systems and experiences make complexity easier for everyone involved.",
-        summary: "We manage technical and regulatory complexity behind the scenes so customer interactions and business dealings remain clear.",
+        belief: "Good systems make complexity easier for everyone involved.",
+        summary: "Clear documentation, straightforward communication, and uncomplicated business dealings.",
         decisions: [
-          "Straightforward, jargon-free communication",
-          "Clear documentation and structured processes",
-          "Practical, efficient floor plans",
-          "Transparent customer interactions",
-          "Uncomplicated, dependable business dealings",
+          "Jargon-free, direct stakeholder communication",
+          "Structured paperwork and transparent processes",
+          "Practical, usable apartment and commercial floor plates",
+          "Dependable, uncomplicated partner dealings",
         ],
         image: "assets/hero/arch-11-jaali-light-interior.jpg",
         alt: "Clean interior corridor with natural daylight through perforated screen",
@@ -108,14 +105,13 @@ export const COMPANY_DATA = {
       {
         number: "03",
         title: "Innovation",
-        belief: "Improvement should be continuous—we never stop asking whether something can be done better.",
-        summary: "Practical adoption of improved construction methods, products, and technology to elevate comfort and build quality.",
+        belief: "Improvement should be continuous, practical, and measurable.",
+        summary: "Adopting proven building methods, better materials, and technology that elevate build quality.",
         decisions: [
-          "Exploring improved construction methods",
-          "Testing better building products and materials",
-          "Adopting useful engineering and site technology",
-          "Improving everyday functionality and comfort",
-          "Learning from international development practices",
+          "Improved construction systems and site technology",
+          "Higher-performing building materials and finishes",
+          "Everyday residential comfort and structural efficiency",
+          "Benchmarking international development practices",
         ],
         image: "assets/projects/casa-de-patio/balcony-detail.jpg",
         alt: "Precision masonry courses and cantilevered balcony construction detail",
@@ -123,32 +119,30 @@ export const COMPANY_DATA = {
       {
         number: "04",
         title: "Ethical Business Practices",
-        belief: "Trust is built through actions, not promises.",
-        summary: "Honesty, transparent paperwork, and financial accountability remain non-negotiable regardless of commercial convenience.",
+        belief: "Trust is built through actions, never promises.",
+        summary: "Transparent paperwork, financial discipline, and strict accountability regardless of convenience.",
         decisions: [
-          "Honest communication with every stakeholder",
-          "Transparent legal and commercial documentation",
-          "Responsible financial management and dealings",
-          "Accountability for every commitment made",
-          "Respect for legal and professional obligations",
+          "Honest communication across buyers, landowners, and consultants",
+          "Transparent legal documentation and RERA compliance",
+          "Responsible financial oversight on every project",
+          "Non-negotiable adherence to commitments",
         ],
         image: "assets/projects/zephyr/brick-pavilion.jpg",
-        alt: "Brick arched colonnade and courtyard structure (Zephyr — Associated Experience)",
+        alt: "Brick colonnade and landscaped courtyard (Zephyr — Associated Experience)",
       },
       {
         number: "05",
         title: "Customer First",
-        belief: "The customer’s expectations and experience must remain central to every development decision.",
-        summary: "Understanding real buyer requirements, honouring commitments, and sustaining relationships well beyond handover.",
+        belief: "Buyer expectations remain central from planning through handover.",
+        summary: "Understanding practical homeowner needs, delivering on specifications, and staying responsive.",
         decisions: [
-          "Understanding actual customer requirements",
-          "Making practical, thoughtful development choices",
-          "Honouring delivery and specification commitments",
-          "Responsive and accountable communication",
-          "Building relationships beyond the transaction",
+          "Practical choices shaped by real buyer requirements",
+          "Honouring delivery timelines and specification promises",
+          "Direct, accountable post-handover support",
+          "Long-term relationships beyond the transaction",
         ],
         image: "assets/hero/arch-08-circular-terrace-stair.jpg",
-        alt: "Well-finished concrete terrace stair and courtyard outlook",
+        alt: "Finished concrete terrace stair and courtyard outlook",
       },
     ],
   },
@@ -161,8 +155,7 @@ export const COMPANY_DATA = {
       credentials: "B.E. Civil",
       portrait: "assets/leadership/akash-pravin-mehta.jpg",
       bio: [
-        "With over 25 years of experience in construction and real estate, Akash brings civil engineering knowledge, design sensibility, and a hands-on understanding of development.",
-        "His philosophy centres on intelligent planning, architectural aesthetics, construction quality, innovation, and transparent dealings—believing good development is measured by the care and integrity behind every decision.",
+        "Over 25 years of hands-on experience in construction and real estate, grounded in civil engineering, intelligent planning, construction quality, and transparent dealings.",
       ],
     },
     {
@@ -172,7 +165,7 @@ export const COMPANY_DATA = {
       credentials: "M.Com, Gemologist",
       portrait: "assets/leadership/sonali-akash-mehta.jpg",
       bio: [
-        "Sonali oversees finance and accounts, contributing financial discipline, accountability, and oversight to the organisation's operations.",
+        "Oversees finance and accounts, bringing financial discipline, structured accountability, and operational oversight across developments.",
       ],
     },
     {
@@ -182,14 +175,14 @@ export const COMPANY_DATA = {
       credentials: "Pursuing Civil Engineering",
       portrait: "assets/leadership/arjun-akash-mehta.jpg",
       bio: [
-        "The next generation is stepping into the business with a fresh outlook and a commitment to carry the family's construction legacy forward. Arjun is pursuing civil engineering and represents the emerging third generation of civil-engineering expertise within the family.",
+        "Represents the third generation entering the family’s construction legacy with civil-engineering training and a fresh, contemporary development outlook.",
       ],
     },
   ],
 
   network: {
     disclaimer:
-      "Independent architects, RCC consultants, landscape designers, and legal advisors supporting ORAA Developers' projects—presented as supplied external collaborators, not employees.",
+      "Independent architects, RCC consultants, landscape designers, and legal advisors collaborating with ORAA Developers—presented as external professionals, not employees.",
     groups: [
       {
         category: "Architects",
@@ -226,7 +219,7 @@ export const COMPANY_DATA = {
 
   earlierExperience: {
     disclosure:
-      "The following developments form part of the founder's family and associated-business experience across Pune—presented as a foundation of construction experience, not as projects undertaken by ORAA Developers.",
+      "Selected developments from the founder's family and associated-business experience across Pune—presented as an earlier construction record, not projects undertaken by ORAA Developers.",
     projects: [
       { name: "Aagamdarshan", location: "Katraj, Pune" },
       { name: "Revanjali Apartment", location: "Mitramandal Colony, Pune" },

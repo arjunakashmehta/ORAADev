@@ -30,52 +30,35 @@
       </div>
     </section>
 
-    <!-- ORIGINS & INDEPENDENCE -->
-    <section class="band band--ivory band--rule">
-      <div class="container">
-        <div class="arch-grid" style="align-items:start;">
-          <div class="span-6" data-reveal>
-            <div id="about-story-paragraphs" style="display:flex; flex-direction:column; gap:1.25rem;"></div>
-          </div>
-          <div class="span-6" data-reveal data-reveal-delay="1">
-            <div style="overflow:hidden; aspect-ratio:4/3; background:var(--bg-stone);">
-              <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio residential development by ORAA Developers" style="width:100%; height:100%; object-fit:cover;" />
-            </div>
-            <p style="margin-top:0.75rem; font-size:0.84rem; color:var(--ink-muted);">
-              Casa de Patio, Porvorim, North Goa — ORAA Developers
-            </p>
-          </div>
-        </div>
-      </div>
+    <!-- ORIGINS, VISION & AMBITION (Combined) -->
+    <section class="band band--ivory band--rule" id="vision">
+      <div class="container" id="about-overview-vision-slot"></div>
     </section>
 
-    <!-- VISION & LONG-TERM AMBITION -->
-    <section class="band band--paper band--rule" id="vision">
-      <div class="container" id="about-vision-slot"></div>
-    </section>
-
-    <!-- OUR LEGACY -->
-    <section class="band band--stone" id="legacy">
+    <!-- CONSTRUCTION LEGACY -->
+    <section class="band band--stone band--tight" id="legacy">
       <div class="container" id="about-legacy-slot"></div>
     </section>
 
     <!-- LEADERSHIP -->
     <section class="band band--ivory" id="leadership">
       <div class="container">
-        <div style="margin-bottom:clamp(2.25rem, 4.5vw, 3.5rem);" data-reveal>
-          <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
-          <h2 class="h1">Experience guided by <span class="type-accent">accountability.</span></h2>
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="kicker" style="margin-bottom:0.65rem;">Leadership</div>
+            <h2 class="h2">Experience guided by <span class="type-accent">accountability.</span></h2>
+          </div>
         </div>
         <div class="leadership-spread" id="about-leadership-spread"></div>
       </div>
     </section>
 
     <!-- PROFESSIONAL NETWORK -->
-    <section class="band band--stone" id="network">
+    <section class="band band--stone band--tight" id="network">
       <div class="container">
-        <div style="margin-bottom:2rem;" data-reveal>
-          <div class="kicker" style="margin-bottom:0.75rem;">Consultants &amp; Advisors</div>
-          <h2 class="h2" style="margin-bottom:0.65rem;">Our Professional <span class="type-accent">Network.</span></h2>
+        <div style="margin-bottom:1.5rem;" data-reveal>
+          <div class="kicker" style="margin-bottom:0.55rem;">Consultants &amp; Advisors</div>
+          <h2 class="h3" style="margin-bottom:0.45rem;">Our Professional <span class="type-accent">Network.</span></h2>
           <p class="prose" style="max-width:60ch;" id="network-disclaimer"></p>
         </div>
         <div class="network-columns" id="about-network-cols"></div>
@@ -91,53 +74,49 @@
     import { initScrollReveals } from "../src/scripts/main.js";
 
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("about-headline").innerHTML = COMPANY_DATA.about.headlineHtml;
+      const { about, vision, legacy, leadership, network } = COMPANY_DATA;
+      document.getElementById("about-headline").innerHTML = about.headlineHtml;
 
-      document.getElementById("about-story-paragraphs").innerHTML = COMPANY_DATA.about.story
-        .map((p, idx) => `<p class="${idx === 0 ? "lead" : "prose"}">${p}</p>`)
-        .join("");
-
-      const vis = COMPANY_DATA.vision;
-      document.getElementById("about-vision-slot").innerHTML = `
+      document.getElementById("about-overview-vision-slot").innerHTML = `
         <div class="vision-grid">
-          <div data-reveal>
-            <div class="kicker" style="margin-bottom:0.85rem;">${vis.kicker}</div>
-            <h2 class="h1" style="margin-bottom:1.15rem;">${vis.headlineHtml}</h2>
-            <p class="lead" style="margin-bottom:1.25rem;">“${vis.statement}”</p>
-            <p class="prose" style="margin-bottom:1.65rem;">${vis.ambitionText}</p>
+          <div data-reveal style="display:flex; flex-direction:column; gap:1.1rem;">
+            ${about.story.map((p, idx) => `<p class="${idx === 0 ? "lead" : "prose"}">${p}</p>`).join("")}
+            <p class="prose" style="padding-left:1rem; border-left:2px solid var(--accent-bronze); font-family:var(--font-serif); font-style:italic; font-size:1.22rem; color:var(--ink-primary);">
+              “${vision.statement}”
+            </p>
             <ul class="approach-bullets">
-              ${vis.principles.map((item) => `<li>${item}</li>`).join("")}
+              ${vision.principles.map((item) => `<li>${item}</li>`).join("")}
             </ul>
           </div>
           <div class="vision-metrics" data-reveal data-reveal-delay="1">
             <div class="vision-metric">
-              <div class="stat-figure">${vis.ambitionNumber} <span class="type-italic">${vis.ambitionUnit}</span></div>
-              <div class="stat-label">${vis.ambitionLabel}</div>
+              <div class="stat-figure">${vision.ambitionNumber} <span class="type-italic">${vision.ambitionUnit}</span></div>
+              <div class="stat-label">${vision.ambitionLabel}</div>
+              <p class="prose" style="margin-top:0.5rem;">${vision.ambitionText}</p>
             </div>
             <div class="vision-metric">
-              <div class="stat-figure">${vis.experienceNumber} <span class="type-italic">${vis.experienceUnit}</span></div>
-              <div class="stat-label">${vis.experienceLabel}</div>
+              <div class="stat-figure">${vision.experienceNumber} <span class="type-italic">${vision.experienceUnit}</span></div>
+              <div class="stat-label">${vision.experienceLabel}</div>
             </div>
           </div>
         </div>
       `;
 
-      const leg = COMPANY_DATA.legacy;
       document.getElementById("about-legacy-slot").innerHTML = `
         <div class="legacy-split">
           <div class="legacy-split__visual" data-reveal>
-            <img src="../${leg.image}" alt="${leg.imageAlt}" loading="lazy" />
+            <img src="../${legacy.image}" alt="${legacy.imageAlt}" loading="lazy" />
           </div>
           <div data-reveal data-reveal-delay="1">
-            <div class="kicker" style="margin-bottom:0.85rem;">${leg.kicker}</div>
-            <h2 class="h2" style="margin-bottom:1rem;">${leg.headlineHtml}</h2>
-            <p class="prose" style="margin-bottom:1.5rem;">${leg.body}</p>
-            <a href="../projects/#earlier-experience" class="text-action">View selected earlier experience →</a>
+            <div class="kicker" style="margin-bottom:0.7rem;">${legacy.kicker}</div>
+            <h2 class="h2" style="margin-bottom:0.85rem;">${legacy.headlineHtml}</h2>
+            <p class="prose" style="margin-bottom:1.25rem;">${legacy.body}</p>
+            <a href="../projects/#earlier-experience" class="text-action">View earlier 9-project archive →</a>
           </div>
         </div>
       `;
 
-      document.getElementById("about-leadership-spread").innerHTML = COMPANY_DATA.leadership
+      document.getElementById("about-leadership-spread").innerHTML = leadership
         .map(
           (m, idx) => `
         <article class="leader-portrait" data-reveal data-reveal-delay="${idx}">
@@ -154,9 +133,9 @@
         )
         .join("");
 
-      document.getElementById("network-disclaimer").textContent = COMPANY_DATA.network.disclaimer;
+      document.getElementById("network-disclaimer").textContent = network.disclaimer;
 
-      document.getElementById("about-network-cols").innerHTML = COMPANY_DATA.network.groups
+      document.getElementById("about-network-cols").innerHTML = network.groups
         .map(
           (g) => `
         <div data-reveal>

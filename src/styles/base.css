@@ -104,7 +104,7 @@ ol {
 }
 
 .band--tight {
-  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  padding-block: clamp(1.85rem, 3.2vw, 2.75rem);
 }
 
 .band--ivory {

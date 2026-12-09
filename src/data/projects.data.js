@@ -15,7 +15,7 @@ export const PROJECTS_DATA = [
     category: "residential",
     isAssociatedFounderExperience: false,
     summary:
-      "A residential development with a distinctive architectural identity, expressed through warm brickwork, layered forms, generous balconies, and a green setting.",
+      "Residential development defined by warm brickwork, layered building forms, generous balconies, and a green North Goa setting.",
     heroImage: "assets/projects/casa-de-patio/architectural-massing.jpg",
     cardImage: "assets/projects/casa-de-patio/architectural-massing.jpg",
     gallery: [
@@ -49,7 +49,7 @@ export const PROJECTS_DATA = [
     category: "residential",
     isAssociatedFounderExperience: false,
     summary:
-      "A residential development in Pune comprising 52 flats across thoughtfully planned 2 BHK and 3 BHK condominiums.",
+      "Current residential development in Pune comprising 52 flats across 2 BHK and 3 BHK condominiums.",
     heroImage: null,
     cardImage: null,
     gallery: [],
@@ -74,7 +74,7 @@ export const PROJECTS_DATA = [
     category: "commercial",
     isAssociatedFounderExperience: false,
     summary:
-      "Current commercial development initiatives situated in Kothrud, Pune and Lullanagar, Pune. Individual project names and specifications will follow upon release.",
+      "Current commercial development initiatives in Kothrud and Lullanagar, Pune. Specifications forthcoming upon release.",
     heroImage: null,
     cardImage: null,
     gallery: [],
@@ -100,7 +100,7 @@ export const PROJECTS_DATA = [
     disclosure:
       "Zephyr is an associated project within the founder's wider project experience and is not presented as a project completed under ORAA Developers.",
     summary:
-      "An architectural study in façade expression, perforated screens, recessed balconies, and the interplay of colour, texture, and shadow.",
+      "Perforated terracotta screens, recessed balconies, and an interplay of colour, texture, and shadow in Bavdhan, Pune.",
     heroImage: "assets/projects/zephyr/brick-pavilion.jpg",
     cardImage: "assets/projects/zephyr/perforated-facade.jpg",
     gallery: [
