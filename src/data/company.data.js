@@ -154,7 +154,7 @@ export const COMPANY_DATA = {
       designation: "Founder | B.E. Civil",
       portrait: "assets/leadership/akash-pravin-mehta.jpg",
       bio: [
-        "Over 25 years of hands-on experience in construction and real estate, grounded in civil engineering, intelligent planning, construction quality, and transparent dealings.",
+        "With over 25 years of experience in construction and real estate, Akash brings extensive civil engineering knowledge and practical industry insight to ORAA Developers. His approach is rooted in disciplined execution, construction quality, sound decision-making and transparent business practices, guiding the company’s commitment to responsible and enduring development.",
       ],
     },
     {
