@@ -8,8 +8,9 @@ export const SITE_CONFIG = {
   brand: {
     name: "ORAA Developers",
     legalName: "ORAA Developers",
-    tagline: "An Aura of its Own.",
-    descriptor: "Independent, design-led, quality-focused real-estate development.",
+    tagline: "Creating Landmarks. Building Legacies.",
+    expression: "An Aura of its Own.",
+    descriptor: "Independent real estate development and construction company.",
     location: "Pune, India",
     domain: "",
   },
@@ -25,7 +26,7 @@ export const SITE_CONFIG = {
   whatsapp: {
     number: "",
     defaultMessage:
-      "Hello ORAA Developers, I would like to know more about your projects.",
+      "Hello ORAA Developers, I would like to know more about your developments.",
     projectMessageTemplate:
       "Hello ORAA Developers, I would like to know more about {projectName}.",
   },
@@ -48,9 +49,9 @@ export const SITE_CONFIG = {
   },
 
   seo: {
-    defaultTitle: "ORAA Developers — Pune, India",
+    defaultTitle: "ORAA Developers — Real Estate Development & Construction | Pune, India",
     defaultDescription:
-      "ORAA Developers is an independent, design-led real-estate development company based in Pune, India, emerging from over 25 years of construction experience.",
+      "ORAA Developers is an independent real estate development and construction company in Pune, India, built on over 25 years of founder-associated experience shaped by Akashdeep Construction Pvt. Ltd.",
     ogImage: "assets/projects/casa-de-patio/architectural-massing.jpg",
   },
 };

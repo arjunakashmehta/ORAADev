@@ -1,7 +1,7 @@
 /**
  * ORAA DEVELOPERS — Homepage Hydration
  * Populates Pillars, About ORAA, Our Developments (ORAA + Associated Zephyr),
- * Our Legacy, Our Philosophy, and Leadership from centralized data modules.
+ * Vision & Long-Term Ambition, Our Legacy, Five Core Values, and Leadership.
  */
 
 import { PROJECTS_DATA } from "../data/projects.data.js";
@@ -13,8 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
   hydratePillars();
   hydrateAbout();
   hydrateDevelopments();
+  hydrateVision();
   hydrateLegacy();
-  hydratePhilosophy();
+  hydrateValues();
   hydrateLeadership();
   initScrollReveals();
 });
@@ -42,12 +43,12 @@ function hydratePillars() {
 function hydrateAbout() {
   const host = document.getElementById("home-about-slot");
   if (!host) return;
-  const { kicker, headline, summary } = COMPANY_DATA.about;
+  const { kicker, headlineHtml, summary } = COMPANY_DATA.about;
   host.innerHTML = `
     <div class="arch-grid" style="align-items:start;">
       <div class="span-5" data-reveal>
         <div class="kicker" style="margin-bottom:0.85rem;">${kicker}</div>
-        <h2 class="h2">${headline}</h2>
+        <h2 class="h2">${headlineHtml}</h2>
       </div>
       <div class="span-7" data-reveal data-reveal-delay="1">
         <p class="lead" style="margin-bottom:1.5rem;">${summary}</p>
@@ -76,7 +77,7 @@ function hydrateDevelopments() {
         <div class="section-head" data-reveal>
           <div>
             <div class="kicker" style="margin-bottom:0.65rem;">Founder’s Wider Experience</div>
-            <h3 class="h2">Associated Architectural Work</h3>
+            <h3 class="h2">Associated Development <span class="type-accent">Experience.</span></h3>
           </div>
           <a href="projects/#earlier-experience" class="text-action">View earlier project archive →</a>
         </div>
@@ -88,10 +89,53 @@ function hydrateDevelopments() {
   }
 }
 
+function hydrateVision() {
+  const host = document.getElementById("home-vision-slot");
+  if (!host) return;
+  const {
+    kicker,
+    headlineHtml,
+    statement,
+    ambitionNumber,
+    ambitionUnit,
+    ambitionLabel,
+    ambitionText,
+    experienceNumber,
+    experienceUnit,
+    experienceLabel,
+    principles,
+  } = COMPANY_DATA.vision;
+
+  host.innerHTML = `
+    <div class="vision-grid">
+      <div data-reveal>
+        <div class="kicker" style="margin-bottom:0.85rem;">${kicker}</div>
+        <h2 class="h1" style="margin-bottom:1.15rem;">${headlineHtml}</h2>
+        <p class="lead" style="margin-bottom:1.4rem;">“${statement}”</p>
+        <p class="prose" style="margin-bottom:1.75rem;">${ambitionText}</p>
+        <ul class="approach-bullets" style="margin-bottom:1.75rem;">
+          ${principles.slice(0, 4).map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+        <a href="about/#vision" class="text-action">Explore our long-term vision →</a>
+      </div>
+      <div class="vision-metrics" data-reveal data-reveal-delay="1">
+        <div class="vision-metric">
+          <div class="stat-figure">${ambitionNumber} <span class="type-italic">${ambitionUnit}</span></div>
+          <div class="stat-label">${ambitionLabel}</div>
+        </div>
+        <div class="vision-metric">
+          <div class="stat-figure">${experienceNumber} <span class="type-italic">${experienceUnit}</span></div>
+          <div class="stat-label">${experienceLabel}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function hydrateLegacy() {
   const host = document.getElementById("home-legacy-slot");
   if (!host) return;
-  const { kicker, headline, body, image, imageAlt } = COMPANY_DATA.legacy;
+  const { kicker, headlineHtml, body, image, imageAlt } = COMPANY_DATA.legacy;
 
   host.innerHTML = `
     <div class="legacy-split">
@@ -100,7 +144,7 @@ function hydrateLegacy() {
       </div>
       <div data-reveal data-reveal-delay="1">
         <div class="kicker" style="margin-bottom:0.85rem;">${kicker}</div>
-        <h2 class="h2" style="margin-bottom:1.1rem;">${headline}</h2>
+        <h2 class="h2" style="margin-bottom:1.1rem;">${headlineHtml}</h2>
         <p class="prose" style="margin-bottom:1.65rem;">${body}</p>
         <a href="about/#legacy" class="text-action">Explore our construction heritage →</a>
       </div>
@@ -108,26 +152,29 @@ function hydrateLegacy() {
   `;
 }
 
-function hydratePhilosophy() {
-  const host = document.getElementById("home-philosophy-slot");
+function hydrateValues() {
+  const host = document.getElementById("home-values-slot");
   if (!host) return;
+  const { kicker, headlineHtml, intro, items } = COMPANY_DATA.values;
 
   host.innerHTML = `
     <div class="section-head" data-reveal>
       <div>
-        <div class="kicker" style="margin-bottom:0.75rem;">${COMPANY_DATA.approach.kicker}</div>
-        <h2 class="h1">${COMPANY_DATA.approach.headline}</h2>
+        <div class="kicker" style="margin-bottom:0.75rem;">${kicker}</div>
+        <h2 class="h1">${headlineHtml}</h2>
+        <p class="lead" style="margin-top:0.85rem; max-width:56ch;">${intro}</p>
       </div>
-      <a href="approach/" class="text-action">Explore our philosophy →</a>
+      <a href="approach/" class="text-action">See how our values work →</a>
     </div>
     <div class="principles-grid">
-      ${COMPANY_DATA.approach.principles
+      ${items
         .map(
           (item, idx) => `
         <article data-reveal data-reveal-delay="${idx % 3}">
           <div class="principle-card__num">${item.number}</div>
           <h3 class="principle-card__title">${item.title}</h3>
-          <p class="principle-card__desc">${item.description}</p>
+          <p class="principle-card__belief">${item.belief}</p>
+          <p class="principle-card__desc">${item.summary}</p>
         </article>
       `
         )
@@ -144,7 +191,7 @@ function hydrateLeadership() {
     <div class="section-head" data-reveal>
       <div>
         <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
-        <h2 class="h1">Experience guided by design and discipline.</h2>
+        <h2 class="h1">Experience guided by <span class="type-accent">accountability.</span></h2>
       </div>
       <a href="about/#network" class="text-action">Professional network →</a>
     </div>

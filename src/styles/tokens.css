@@ -12,34 +12,36 @@
   --bg-forest-ink: #1C261E;
   --bg-charcoal: #191B18;
 
-  --ink-primary: #1B1D1A;
-  --ink-secondary: #52544D;
-  --ink-muted: #787A72;
+  --ink-primary: #1A1C19;
+  --ink-secondary: #4E514A;
+  --ink-muted: #767870;
   --ink-on-dark: #F7F5F0;
-  --ink-on-dark-muted: rgba(247, 245, 240, 0.74);
+  --ink-on-dark-muted: rgba(247, 245, 240, 0.78);
 
-  /* Restrained Earthy / Architectural Olive-Forest Accents */
+  /* Restrained Earthy / Bronze & Forest Accents */
   --accent-primary: #283D2D;
   --accent-primary-hover: #1D2E21;
   --accent-earthy: #5A6351;
+  --accent-bronze: #8A6B3F;
+  --accent-bronze-light: #D5BA87;
   --rule-hairline: rgba(27, 29, 26, 0.11);
   --rule-strong: rgba(27, 29, 26, 0.24);
   --rule-on-dark: rgba(247, 245, 240, 0.16);
 
-  /* Typography */
-  --font-serif: "Newsreader", "Georgia", "Times New Roman", serif;
+  /* Typography — High-Contrast Editorial Serif + Contemporary Sans */
+  --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Fluid Type Scale (Desktop & Mobile Tuned) */
-  --text-xs: 0.75rem;
+  --text-xs: 0.74rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.125rem;
-  --text-lg: clamp(1.2rem, 1.5vw, 1.45rem);
-  --text-xl: clamp(1.5rem, 2.2vw, 2.1rem);
-  --text-2xl: clamp(1.95rem, 3.2vw, 2.95rem);
-  --text-3xl: clamp(2.25rem, 4vw, 3.75rem);
-  --text-hero: clamp(2.15rem, 4.3vw, 3.95rem);
+  --text-base: 0.99rem;
+  --text-md: 1.1rem;
+  --text-lg: clamp(1.25rem, 1.55vw, 1.52rem);
+  --text-xl: clamp(1.65rem, 2.4vw, 2.3rem);
+  --text-2xl: clamp(2.15rem, 3.5vw, 3.25rem);
+  --text-3xl: clamp(2.5rem, 4.4vw, 4.15rem);
+  --text-hero: clamp(2.55rem, 5vw, 4.65rem);
 
   /* Layout Rhythm */
   --container-max: 1360px;

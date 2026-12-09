@@ -44,7 +44,7 @@ function renderHeader(currentPage, headerMode) {
     { id: "about", label: "About ORAA", href: isHome ? "#about-oraa" : resolveUrl("about/") },
     { id: "projects", label: "Our Developments", href: resolveUrl("projects/") },
     { id: "legacy", label: "Our Legacy", href: isHome ? "#our-legacy" : resolveUrl("about/#legacy") },
-    { id: "approach", label: "Our Philosophy", href: isHome ? "#our-philosophy" : resolveUrl("approach/") },
+    { id: "approach", label: "Core Values", href: isHome ? "#core-values" : resolveUrl("approach/") },
     { id: "leadership", label: "Leadership", href: isHome ? "#leadership" : resolveUrl("about/#leadership") },
     { id: "contact", label: "Contact", href: resolveUrl("contact/") },
   ];
@@ -165,7 +165,7 @@ function renderFooter() {
               <li><a href="${resolveUrl("about/")}">About ORAA</a></li>
               <li><a href="${resolveUrl("projects/")}">Our Developments</a></li>
               <li><a href="${resolveUrl("about/#legacy")}">Our Legacy</a></li>
-              <li><a href="${resolveUrl("approach/")}">Our Philosophy</a></li>
+              <li><a href="${resolveUrl("approach/")}">Core Values &amp; Vision</a></li>
               <li><a href="${resolveUrl("about/#leadership")}">Leadership</a></li>
               <li><a href="${resolveUrl("contact/")}">Contact</a></li>
             </ul>

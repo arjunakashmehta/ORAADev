@@ -49,7 +49,7 @@ export function renderProjectFigure(project, base = ".", options = {}) {
             : ""
         }
         <div class="project-figure__footer">
-          <a href="${detailUrl}" class="text-action">Explore development →</a>
+          <a href="${detailUrl}" class="text-action">Explore project →</a>
         </div>
       </div>
     </article>

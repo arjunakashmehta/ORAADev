@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About ORAA, Legacy &amp; Leadership — ORAA Developers</title>
+  <title>About ORAA, Vision, Legacy &amp; Leadership — ORAA Developers</title>
   <meta
     name="description"
-    content="About ORAA Developers: our 25-year construction lineage with Akashdeep Construction Pvt. Ltd., leadership team, and external professional network."
+    content="About ORAA Developers: an independent Pune real estate development and construction company shaped by Akashdeep Construction Pvt. Ltd., with a long-term ambition of one million sq. m. of homes."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/base.css" />
   <link rel="stylesheet" href="../src/styles/components.css" />
@@ -24,13 +24,13 @@
     <section class="page-lead">
       <div class="container">
         <div class="page-lead__inner" data-reveal>
-          <div class="kicker">About ORAA</div>
+          <div class="kicker">About ORAA Developers</div>
           <h1 class="h1 page-lead__title" id="about-headline"></h1>
         </div>
       </div>
     </section>
 
-    <!-- ORIGINS & AMBITION -->
+    <!-- ORIGINS & INDEPENDENCE -->
     <section class="band band--ivory band--rule">
       <div class="container">
         <div class="arch-grid" style="align-items:start;">
@@ -39,7 +39,7 @@
           </div>
           <div class="span-6" data-reveal data-reveal-delay="1">
             <div style="overflow:hidden; aspect-ratio:4/3; background:var(--bg-stone);">
-              <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio by ORAA Developers" style="width:100%; height:100%; object-fit:cover;" />
+              <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio residential development by ORAA Developers" style="width:100%; height:100%; object-fit:cover;" />
             </div>
             <p style="margin-top:0.75rem; font-size:0.84rem; color:var(--ink-muted);">
               Casa de Patio, Porvorim, North Goa — ORAA Developers
@@ -47,6 +47,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- VISION & LONG-TERM AMBITION -->
+    <section class="band band--paper band--rule" id="vision">
+      <div class="container" id="about-vision-slot"></div>
     </section>
 
     <!-- OUR LEGACY -->
@@ -59,7 +64,7 @@
       <div class="container">
         <div style="margin-bottom:clamp(2.25rem, 4.5vw, 3.5rem);" data-reveal>
           <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
-          <h2 class="h1">Experience guided by design and discipline.</h2>
+          <h2 class="h1">Experience guided by <span class="type-accent">accountability.</span></h2>
         </div>
         <div class="leadership-spread" id="about-leadership-spread"></div>
       </div>
@@ -69,8 +74,8 @@
     <section class="band band--stone" id="network">
       <div class="container">
         <div style="margin-bottom:2rem;" data-reveal>
-          <div class="kicker" style="margin-bottom:0.75rem;">Collaborators</div>
-          <h2 class="h2" style="margin-bottom:0.65rem;">Our Professional Network</h2>
+          <div class="kicker" style="margin-bottom:0.75rem;">Consultants &amp; Advisors</div>
+          <h2 class="h2" style="margin-bottom:0.65rem;">Our Professional <span class="type-accent">Network.</span></h2>
           <p class="prose" style="max-width:60ch;" id="network-disclaimer"></p>
         </div>
         <div class="network-columns" id="about-network-cols"></div>
@@ -86,11 +91,36 @@
     import { initScrollReveals } from "../src/scripts/main.js";
 
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("about-headline").textContent = COMPANY_DATA.about.headline;
+      document.getElementById("about-headline").innerHTML = COMPANY_DATA.about.headlineHtml;
 
       document.getElementById("about-story-paragraphs").innerHTML = COMPANY_DATA.about.story
         .map((p, idx) => `<p class="${idx === 0 ? "lead" : "prose"}">${p}</p>`)
         .join("");
+
+      const vis = COMPANY_DATA.vision;
+      document.getElementById("about-vision-slot").innerHTML = `
+        <div class="vision-grid">
+          <div data-reveal>
+            <div class="kicker" style="margin-bottom:0.85rem;">${vis.kicker}</div>
+            <h2 class="h1" style="margin-bottom:1.15rem;">${vis.headlineHtml}</h2>
+            <p class="lead" style="margin-bottom:1.25rem;">“${vis.statement}”</p>
+            <p class="prose" style="margin-bottom:1.65rem;">${vis.ambitionText}</p>
+            <ul class="approach-bullets">
+              ${vis.principles.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="vision-metrics" data-reveal data-reveal-delay="1">
+            <div class="vision-metric">
+              <div class="stat-figure">${vis.ambitionNumber} <span class="type-italic">${vis.ambitionUnit}</span></div>
+              <div class="stat-label">${vis.ambitionLabel}</div>
+            </div>
+            <div class="vision-metric">
+              <div class="stat-figure">${vis.experienceNumber} <span class="type-italic">${vis.experienceUnit}</span></div>
+              <div class="stat-label">${vis.experienceLabel}</div>
+            </div>
+          </div>
+        </div>
+      `;
 
       const leg = COMPANY_DATA.legacy;
       document.getElementById("about-legacy-slot").innerHTML = `
@@ -100,7 +130,7 @@
           </div>
           <div data-reveal data-reveal-delay="1">
             <div class="kicker" style="margin-bottom:0.85rem;">${leg.kicker}</div>
-            <h2 class="h2" style="margin-bottom:1rem;">${leg.headline}</h2>
+            <h2 class="h2" style="margin-bottom:1rem;">${leg.headlineHtml}</h2>
             <p class="prose" style="margin-bottom:1.5rem;">${leg.body}</p>
             <a href="../projects/#earlier-experience" class="text-action">View selected earlier experience →</a>
           </div>
