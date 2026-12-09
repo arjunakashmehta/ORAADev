@@ -39,31 +39,6 @@ export const PROJECTS_DATA = [
   },
 
   {
-    id: "aagamdarshan-phase-2",
-    slug: "aagamdarshan-phase-2",
-    url: "projects/aagamdarshan-phase-2/",
-    name: "Aagamdarshan — Phase 2",
-    location: "Pune, India",
-    shortLocation: "Pune",
-    classification: "Current Development · 52 Flats · 2 & 3 BHK",
-    category: "residential",
-    isAssociatedFounderExperience: false,
-    summary:
-      "Current residential development in Pune comprising 52 flats across 2 BHK and 3 BHK condominiums.",
-    heroImage: null,
-    cardImage: null,
-    gallery: [],
-    specs: {
-      typology: "2 BHK & 3 BHK Condominiums",
-      scale: "52 Residential Flats",
-      location: "Pune, India",
-      status: "Current Development",
-      rera: "To be updated prior to formal registration release",
-    },
-    brochureUrl: null,
-  },
-
-  {
     id: "commercial-developments",
     slug: "commercial",
     url: "projects/commercial/",

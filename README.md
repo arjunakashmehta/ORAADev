@@ -11,7 +11,6 @@ Production website for **ORAA Developers** (Pune, India).
 - `philosophy/` — Core brand values and principles
 - `projects/` — Portfolio overview and dedicated project pages:
   - `projects/casa-de-patio/` — Casa de Patio (Porvorim, North Goa)
-  - `projects/aagamdarshan-phase-2/` — Aagamdarshan – Phase 2 (Pune)
   - `projects/commercial/` — Commercial Complexes (Kothrud & Lullanagar, Pune)
   - `projects/zephyr/` — Zephyr (Bavdhan, Pune — Associated Project / Founder Experience)
 - `gallery/` — Filterable architectural visual archive with lightbox

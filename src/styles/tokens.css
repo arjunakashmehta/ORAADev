@@ -47,7 +47,7 @@
   --container-max: 1360px;
   --container-editorial: 1160px;
   --container-narrow: 860px;
-  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --gutter: clamp(1.5rem, 4.5vw, 4rem);
   --section-py: clamp(3rem, 5.2vw, 4.85rem);
   --nav-height: 76px;
 

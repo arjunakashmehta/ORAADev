@@ -45,7 +45,7 @@ function hydrateDevelopments() {
   if (grid) {
     const oraaProjects = PROJECTS_DATA.filter((p) => !p.isAssociatedFounderExperience);
     grid.innerHTML = oraaProjects
-      .map((p, i) => renderProjectFigure(p, ".", { wide: i === 0 }))
+      .map((p, i) => renderProjectFigure(p, ".", { wide: oraaProjects.length % 2 === 1 && i === 0 }))
       .join("");
   }
 

@@ -6,7 +6,7 @@
   <title>Our Developments — ORAA Developers</title>
   <meta
     name="description"
-    content="Explore ORAA Developers' residential and commercial developments including Casa de Patio in North Goa, Aagamdarshan Phase 2, and commercial complexes in Pune."
+    content="Explore ORAA Developers' residential and commercial developments including Casa de Patio in North Goa and commercial complexes in Pune."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,9 +81,9 @@
       const disclosure = document.getElementById("earlier-disclosure");
 
       if (oraaGrid) {
-        oraaGrid.innerHTML = PROJECTS_DATA
-          .filter((p) => !p.isAssociatedFounderExperience)
-          .map((p, i) => renderProjectFigure(p, "..", { wide: i === 0 }))
+        const oraaProjects = PROJECTS_DATA.filter((p) => !p.isAssociatedFounderExperience);
+        oraaGrid.innerHTML = oraaProjects
+          .map((p, i) => renderProjectFigure(p, "..", { wide: oraaProjects.length % 2 === 1 && i === 0 }))
           .join("");
       }
 
