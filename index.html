@@ -52,25 +52,39 @@
     <!-- 1. HERO -->
     <section class="hero" aria-label="ORAA Developers">
       <div class="hero__stage" id="hero-media-stage" aria-hidden="true">
-        <img
-          src="assets/projects/casa-de-patio/architectural-massing.jpg"
+        <picture
+          class="hero__slide hero__slide--landscape is-active"
           data-caption="Casa de Patio — Porvorim, North Goa (ORAA Developers)"
-          alt="Casa de Patio residential development in warm brick and green landscape"
-          class="hero__slide is-active"
-          fetchpriority="high"
-        />
-        <img
-          src="assets/projects/zephyr/brick-pavilion.jpg"
+        >
+          <img
+            src="assets/projects/casa-de-patio/architectural-massing.jpg"
+            alt="Casa de Patio residential development in warm brick and green landscape"
+            class="hero__slide-img"
+            fetchpriority="high"
+          />
+        </picture>
+        <picture
+          class="hero__slide hero__slide--portrait-mobile"
           data-caption="Zephyr — Bavdhan, Pune (Associated Founder Experience)"
-          alt="Brick arched colonnade beneath sloped green canopy"
-          class="hero__slide"
-        />
-        <img
-          src="assets/projects/zephyr/perforated-facade.jpg"
+        >
+          <source media="(max-width: 767px)" srcset="assets/hero/arch-05-terracotta-tower-facade.jpg" />
+          <img
+            src="assets/projects/zephyr/brick-pavilion.jpg"
+            alt="Zephyr residential facade with perforated terracotta screens and green forecourt"
+            class="hero__slide-img"
+          />
+        </picture>
+        <picture
+          class="hero__slide hero__slide--portrait-mobile"
           data-caption="Zephyr — Bavdhan, Pune (Associated Founder Experience)"
-          alt="Perforated terracotta screens and stepped olive facade"
-          class="hero__slide"
-        />
+        >
+          <source media="(max-width: 767px)" srcset="assets/projects/zephyr/tower-profile.jpg" />
+          <img
+            src="assets/projects/zephyr/perforated-facade.jpg"
+            alt="Perforated terracotta screens and recessed balconies at Zephyr"
+            class="hero__slide-img"
+          />
+        </picture>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 

@@ -145,10 +145,10 @@ function hydrateLeadership() {
           (m, idx) => `
         <article class="leader-portrait" data-reveal data-reveal-delay="${idx}">
           <div class="leader-portrait__frame">
-            <img src="${m.portrait}" alt="${m.name} — ${m.role}" loading="lazy" decoding="async" />
+            <img src="${m.portrait}" alt="${m.name} — ${m.designation}" loading="lazy" decoding="async" />
           </div>
-          <div class="leader-portrait__role">${m.role} · ${m.credentials}</div>
           <h3 class="leader-portrait__name">${m.name}</h3>
+          <div class="leader-portrait__role">${m.designation}</div>
           <div class="leader-portrait__bio">
             ${m.bio.map((b) => `<p>${b}</p>`).join("")}
           </div>

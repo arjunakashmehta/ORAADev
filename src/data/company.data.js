@@ -63,8 +63,8 @@ export const COMPANY_DATA = {
     headlineHtml:
       'Twenty-five years of <span class="type-accent">engineering discipline</span> behind a new chapter.',
     body: "Carrying forward decades of residential and commercial execution across Pune from Akashdeep Construction Pvt. Ltd., ORAA applies civil-engineering rigour and direct site accountability to every contemporary project.",
-    image: "assets/projects/casa-de-patio/balcony-detail.jpg",
-    imageAlt: "Warm brickwork and cantilevered balcony execution at Casa de Patio",
+    image: "assets/projects/casa-de-patio/facade-exterior.jpg",
+    imageAlt: "Casa de Patio exposed brickwork facade and balconies in North Goa",
   },
 
   values: {
@@ -151,8 +151,7 @@ export const COMPANY_DATA = {
     {
       id: "akash-pravin-mehta",
       name: "Akash Pravin Mehta",
-      role: "Founder",
-      credentials: "B.E. Civil",
+      designation: "Founder | B.E. Civil",
       portrait: "assets/leadership/akash-pravin-mehta.jpg",
       bio: [
         "Over 25 years of hands-on experience in construction and real estate, grounded in civil engineering, intelligent planning, construction quality, and transparent dealings.",
@@ -160,22 +159,20 @@ export const COMPANY_DATA = {
     },
     {
       id: "sonali-akash-mehta",
-      name: "Mrs. Sonali Akash Mehta",
-      role: "Co-Founder",
-      credentials: "M.Com, Gemologist",
+      name: "Sonali Akash Mehta",
+      designation: "Co-Founder, ORAA Developers | Founder, Mehta Jewels",
       portrait: "assets/leadership/sonali-akash-mehta.jpg",
       bio: [
-        "Oversees finance and accounts, bringing financial discipline, structured accountability, and operational oversight across developments.",
+        "Sonali brings extensive business experience and financial acumen to ORAA Developers, contributing to its financial oversight and long-term growth. As the founder of Mehta Jewels, she has established a 26-year presence in Pune’s jewellery industry, reflecting a legacy built on trust, commitment and enduring business values.",
       ],
     },
     {
       id: "arjun-akash-mehta",
       name: "Arjun Akash Mehta",
-      role: "Third-Generation Entrepreneur",
-      credentials: "Pursuing Civil Engineering",
+      designation: "Third-Generation Entrepreneur | Civil Engineering",
       portrait: "assets/leadership/arjun-akash-mehta.jpg",
       bio: [
-        "Represents the third generation entering the family’s construction legacy with civil-engineering training and a fresh, contemporary development outlook.",
+        "Arjun represents the next generation of ORAA Developers, bringing a contemporary perspective to the family’s construction legacy. Pursuing civil engineering, he is focused on developing a deeper understanding of real estate development, construction and the evolving business of building.",
       ],
     },
   ],
