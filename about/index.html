@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About ORAA — ORAA Developers</title>
+  <title>About ORAA, Legacy &amp; Leadership — ORAA Developers</title>
   <meta
     name="description"
-    content="The origins, independent identity, leadership, and long-term ambition of ORAA Developers in Pune, emerging from Akashdeep Construction Pvt. Ltd."
+    content="About ORAA Developers: our 25-year construction lineage with Akashdeep Construction Pvt. Ltd., leadership team, and external professional network."
   />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/base.css" />
   <link rel="stylesheet" href="../src/styles/components.css" />
@@ -30,18 +30,18 @@
       </div>
     </section>
 
-    <!-- ORIGINS, INDEPENDENT IDENTITY & AMBITION -->
+    <!-- ORIGINS & AMBITION -->
     <section class="band band--ivory band--rule">
       <div class="container">
         <div class="arch-grid" style="align-items:start;">
           <div class="span-6" data-reveal>
-            <div id="about-story-paragraphs" style="display:flex; flex-direction:column; gap:1.35rem;"></div>
+            <div id="about-story-paragraphs" style="display:flex; flex-direction:column; gap:1.25rem;"></div>
           </div>
           <div class="span-6" data-reveal data-reveal-delay="1">
             <div style="overflow:hidden; aspect-ratio:4/3; background:var(--bg-stone);">
               <img src="../assets/projects/casa-de-patio/architectural-massing.jpg" alt="Casa de Patio by ORAA Developers" style="width:100%; height:100%; object-fit:cover;" />
             </div>
-            <p style="margin-top:0.85rem; font-size:0.84rem; color:var(--ink-muted);">
+            <p style="margin-top:0.75rem; font-size:0.84rem; color:var(--ink-muted);">
               Casa de Patio, Porvorim, North Goa — ORAA Developers
             </p>
           </div>
@@ -49,10 +49,15 @@
       </div>
     </section>
 
+    <!-- OUR LEGACY -->
+    <section class="band band--stone" id="legacy">
+      <div class="container" id="about-legacy-slot"></div>
+    </section>
+
     <!-- LEADERSHIP -->
-    <section class="band band--stone">
+    <section class="band band--ivory" id="leadership">
       <div class="container">
-        <div style="margin-bottom:clamp(2.5rem, 5vw, 4rem);" data-reveal>
+        <div style="margin-bottom:clamp(2.25rem, 4.5vw, 3.5rem);" data-reveal>
           <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
           <h2 class="h1">Experience guided by design and discipline.</h2>
         </div>
@@ -61,11 +66,11 @@
     </section>
 
     <!-- PROFESSIONAL NETWORK -->
-    <section class="band band--ivory">
+    <section class="band band--stone" id="network">
       <div class="container">
         <div style="margin-bottom:2rem;" data-reveal>
           <div class="kicker" style="margin-bottom:0.75rem;">Collaborators</div>
-          <h2 class="h2" style="margin-bottom:0.75rem;">Professional Network</h2>
+          <h2 class="h2" style="margin-bottom:0.65rem;">Our Professional Network</h2>
           <p class="prose" style="max-width:60ch;" id="network-disclaimer"></p>
         </div>
         <div class="network-columns" id="about-network-cols"></div>
@@ -86,6 +91,21 @@
       document.getElementById("about-story-paragraphs").innerHTML = COMPANY_DATA.about.story
         .map((p, idx) => `<p class="${idx === 0 ? "lead" : "prose"}">${p}</p>`)
         .join("");
+
+      const leg = COMPANY_DATA.legacy;
+      document.getElementById("about-legacy-slot").innerHTML = `
+        <div class="legacy-split">
+          <div class="legacy-split__visual" data-reveal>
+            <img src="../${leg.image}" alt="${leg.imageAlt}" loading="lazy" />
+          </div>
+          <div data-reveal data-reveal-delay="1">
+            <div class="kicker" style="margin-bottom:0.85rem;">${leg.kicker}</div>
+            <h2 class="h2" style="margin-bottom:1rem;">${leg.headline}</h2>
+            <p class="prose" style="margin-bottom:1.5rem;">${leg.body}</p>
+            <a href="../projects/#earlier-experience" class="text-action">View selected earlier experience →</a>
+          </div>
+        </div>
+      `;
 
       document.getElementById("about-leadership-spread").innerHTML = COMPANY_DATA.leadership
         .map(

@@ -1,54 +1,57 @@
 /* ==========================================================================
-   ORAA DEVELOPERS — ARCHITECTURAL EDITORIAL DESIGN TOKENS
-   Inspired by contemporary architecture monographs & quiet luxury hospitality
+   ORAA DEVELOPERS — DESIGN TOKENS
+   Corporate Real-Estate Authority + International Architectural Editorial
    ========================================================================== */
 
 :root {
-  /* Warm Stone, Limestone Ivory & Muted Olive Palette */
-  --bg-ivory: #F6F4EF;
-  --bg-stone: #ECE9E1;
-  --bg-stone-deep: #E2DED4;
-  --bg-olive-dark: #242A21;
-  --bg-charcoal: #1B1D1A;
+  /* Core Surfaces & Ink */
+  --bg-ivory: #F7F5F0;
+  --bg-paper: #FFFFFF;
+  --bg-stone: #ECE8DF;
+  --bg-stone-deep: #DFDAD0;
+  --bg-forest-ink: #1C261E;
+  --bg-charcoal: #191B18;
 
-  --ink-primary: #1E201D;
-  --ink-secondary: #5A5C55;
-  --ink-muted: #82847C;
-  --ink-on-dark: #F6F4EF;
-  --ink-on-dark-muted: rgba(246, 244, 239, 0.7);
+  --ink-primary: #1B1D1A;
+  --ink-secondary: #52544D;
+  --ink-muted: #787A72;
+  --ink-on-dark: #F7F5F0;
+  --ink-on-dark-muted: rgba(247, 245, 240, 0.74);
 
-  --accent-olive: #4A5741;
-  --accent-olive-hover: #384331;
-  --rule-hairline: rgba(30, 32, 29, 0.12);
-  --rule-hairline-strong: rgba(30, 32, 29, 0.26);
-  --rule-on-dark: rgba(246, 244, 239, 0.18);
+  /* Restrained Earthy / Architectural Olive-Forest Accents */
+  --accent-primary: #283D2D;
+  --accent-primary-hover: #1D2E21;
+  --accent-earthy: #5A6351;
+  --rule-hairline: rgba(27, 29, 26, 0.11);
+  --rule-strong: rgba(27, 29, 26, 0.24);
+  --rule-on-dark: rgba(247, 245, 240, 0.16);
 
   /* Typography */
   --font-serif: "Newsreader", "Georgia", "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Fluid Editorial Scale */
+  /* Fluid Type Scale (Desktop & Mobile Tuned) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1.02rem;
-  --text-md: 1.15rem;
-  --text-lg: clamp(1.28rem, 1.6vw, 1.55rem);
-  --text-xl: clamp(1.7rem, 2.5vw, 2.35rem);
-  --text-2xl: clamp(2.2rem, 3.8vw, 3.35rem);
-  --text-3xl: clamp(2.65rem, 4.8vw, 4.35rem);
-  --text-hero: clamp(2.9rem, 5.8vw, 5.3rem);
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.2rem, 1.5vw, 1.45rem);
+  --text-xl: clamp(1.5rem, 2.2vw, 2.1rem);
+  --text-2xl: clamp(1.95rem, 3.2vw, 2.95rem);
+  --text-3xl: clamp(2.25rem, 4vw, 3.75rem);
+  --text-hero: clamp(2.15rem, 4.3vw, 3.95rem);
 
-  /* Spatial Rhythm */
-  --container-max: 1380px;
-  --container-editorial: 1140px;
-  --container-narrow: 820px;
-  --gutter: clamp(1.5rem, 5vw, 4.5rem);
-  --section-py: clamp(5.5rem, 10vw, 9.5rem);
-  --nav-height: 82px;
+  /* Layout Rhythm */
+  --container-max: 1360px;
+  --container-editorial: 1160px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --section-py: clamp(4.25rem, 8vw, 7.5rem);
+  --nav-height: 78px;
 
-  /* Restrained Motion */
-  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 260ms;
-  --duration-base: 560ms;
-  --duration-slow: 820ms;
+  /* Refined Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 240ms;
+  --duration-base: 480ms;
+  --duration-slow: 720ms;
 }

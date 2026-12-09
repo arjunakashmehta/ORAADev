@@ -1,6 +1,13 @@
 /**
- * ORAA DEVELOPERS — Minimal Shared Navigation, Footer & WhatsApp Utility
- * Nav items: ORAA Logo (Home), Projects, About, Approach, Contact
+ * ORAA DEVELOPERS — Shared Executive Navigation, Mobile Drawer, Footer & Enquire FAB
+ * Navigation structure:
+ * 1. Home
+ * 2. About ORAA
+ * 3. Our Developments
+ * 4. Our Legacy
+ * 5. Our Philosophy
+ * 6. Leadership
+ * 7. Contact
  */
 
 import { SITE_CONFIG, getWhatsAppContext } from "../config/site.config.js";
@@ -31,10 +38,14 @@ function renderHeader(currentPage, headerMode) {
   const host = document.getElementById("site-header-mount");
   if (!host) return;
 
+  const isHome = currentPage === "home";
   const navLinks = [
-    { id: "projects", label: "Projects", href: resolveUrl("projects/") },
-    { id: "about", label: "About", href: resolveUrl("about/") },
-    { id: "approach", label: "Approach", href: resolveUrl("approach/") },
+    { id: "home", label: "Home", href: resolveUrl("") },
+    { id: "about", label: "About ORAA", href: isHome ? "#about-oraa" : resolveUrl("about/") },
+    { id: "projects", label: "Our Developments", href: resolveUrl("projects/") },
+    { id: "legacy", label: "Our Legacy", href: isHome ? "#our-legacy" : resolveUrl("about/#legacy") },
+    { id: "approach", label: "Our Philosophy", href: isHome ? "#our-philosophy" : resolveUrl("approach/") },
+    { id: "leadership", label: "Leadership", href: isHome ? "#leadership" : resolveUrl("about/#leadership") },
     { id: "contact", label: "Contact", href: resolveUrl("contact/") },
   ];
 
@@ -99,16 +110,23 @@ function renderHeader(currentPage, headerMode) {
       </div>
 
       <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
-        <a class="mobile-drawer__link" href="${resolveUrl("")}">Home</a>
-        <a class="mobile-drawer__link" href="${resolveUrl("projects/")}">Projects</a>
-        <a class="mobile-drawer__link" href="${resolveUrl("about/")}">About</a>
-        <a class="mobile-drawer__link" href="${resolveUrl("approach/")}">Approach</a>
-        <a class="mobile-drawer__link" href="${resolveUrl("contact/")}">Contact</a>
+        ${navLinks
+          .map(
+            (item, idx) => `
+          <a class="mobile-drawer__link" href="${item.href}">
+            <span>${item.label}</span>
+            <span>0${idx + 1}</span>
+          </a>
+        `
+          )
+          .join("")}
       </nav>
 
-      <div class="mobile-drawer__meta">
-        <span>${SITE_CONFIG.brand.location}</span>
-        <span>${SITE_CONFIG.brand.tagline}</span>
+      <div class="mobile-drawer__actions">
+        <a href="${resolveUrl("contact/")}" class="btn btn--olive">Enquire Now</a>
+        <p style="font-size:0.78rem; color:var(--ink-muted); text-align:center;">
+          ${SITE_CONFIG.brand.location} · ${SITE_CONFIG.brand.tagline}
+        </p>
       </div>
     </div>
   `;
@@ -129,29 +147,32 @@ function renderFooter() {
             <a href="${resolveUrl("")}" aria-label="ORAA Developers">
               <img
                 class="footer-logo"
-                src="${resolveUrl("assets/brand/oraa-logo-transparent.png")}"
+                src="${resolveUrl("assets/brand/oraa-logo-ivory.png")}"
                 alt="ORAA Developers"
-                width="126"
-                height="42"
+                width="132"
+                height="44"
               />
             </a>
             <p class="footer-tagline">${SITE_CONFIG.brand.tagline}</p>
-            <p class="footer-sub">${SITE_CONFIG.brand.location}</p>
+            <p class="footer-sub">${SITE_CONFIG.brand.descriptor}</p>
+            <p class="footer-sub" style="margin-top:0.5rem;">${SITE_CONFIG.brand.location}</p>
           </div>
 
           <div>
-            <div class="footer-heading">Practice</div>
+            <div class="footer-heading">Navigation</div>
             <ul class="footer-list">
               <li><a href="${resolveUrl("")}">Home</a></li>
-              <li><a href="${resolveUrl("projects/")}">Projects</a></li>
-              <li><a href="${resolveUrl("about/")}">About</a></li>
-              <li><a href="${resolveUrl("approach/")}">Approach</a></li>
+              <li><a href="${resolveUrl("about/")}">About ORAA</a></li>
+              <li><a href="${resolveUrl("projects/")}">Our Developments</a></li>
+              <li><a href="${resolveUrl("about/#legacy")}">Our Legacy</a></li>
+              <li><a href="${resolveUrl("approach/")}">Our Philosophy</a></li>
+              <li><a href="${resolveUrl("about/#leadership")}">Leadership</a></li>
               <li><a href="${resolveUrl("contact/")}">Contact</a></li>
             </ul>
           </div>
 
           <div>
-            <div class="footer-heading">Portfolio</div>
+            <div class="footer-heading">Developments</div>
             <ul class="footer-list">
               ${PROJECTS_DATA.map(
                 (p) => `
@@ -166,9 +187,10 @@ function renderFooter() {
           </div>
 
           <div>
-            <div class="footer-heading">Enquiries</div>
+            <div class="footer-heading">Connect</div>
             <ul class="footer-list">
               <li><span>${contact.officeAddress}</span></li>
+              <li><span>${contact.officeHours}</span></li>
               ${
                 contact.phoneDisplay
                   ? `<li><a href="tel:${contact.phoneHref}">${contact.phoneDisplay}</a></li>`
@@ -184,7 +206,7 @@ function renderFooter() {
                   ? `<li><a href="${instagram.profileUrl}" target="_blank" rel="noopener noreferrer">Instagram</a></li>`
                   : ""
               }
-              <li><a href="${resolveUrl("contact/")}">Submit an enquiry</a></li>
+              <li><a href="${resolveUrl("contact/#site-visit")}">Book a site visit →</a></li>
             </ul>
           </div>
         </div>
@@ -209,7 +231,7 @@ function renderWhatsAppFab(projectName) {
   container.id = "whatsapp-fab-container";
 
   const iconSvg = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/>
     </svg>
   `;
@@ -233,7 +255,7 @@ function renderWhatsAppFab(projectName) {
         type="button"
         class="whatsapp-fab"
         data-open-whatsapp-modal
-        aria-label="WhatsApp enquiry preview"
+        aria-label="Enquire with ORAA Developers"
       >
         ${iconSvg}
         <span>Enquire</span>
@@ -265,14 +287,14 @@ function openWhatsAppPreviewModal(projectName) {
       <div class="kicker" style="margin-bottom:0.75rem;">Direct Enquiry</div>
       <h2 class="h3" id="wa-modal-title" style="margin-bottom:0.85rem;">Connect with ORAA Developers</h2>
       <p class="prose" style="margin-bottom:1.25rem; font-size:0.94rem;">
-        A verified WhatsApp number has not yet been linked in <code>src/config/site.config.js</code>. You may copy the enquiry note below or use our direct enquiry form.
+        A verified WhatsApp number has not yet been linked in <code>src/config/site.config.js</code>. You may copy the enquiry note below or submit your request directly on the Contact page.
       </p>
       <div style="padding:1rem; background:var(--bg-stone); font-size:0.9rem; margin-bottom:1.5rem;">
         “${wa.message}”
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
         <button type="button" class="btn btn--ghost" id="wa-copy-msg">Copy Note</button>
-        <a href="${resolveUrl("contact/")}" class="btn btn--olive">Open Enquiry Form</a>
+        <a href="${resolveUrl("contact/")}" class="btn btn--olive">Open Contact Form</a>
       </div>
     </div>
   `;
@@ -301,7 +323,7 @@ function bindNavigationInteractions() {
   if (header && isTransparent) {
     const onScroll = () => {
       header.classList.toggle("is-scrolled", window.scrollY > 40);
-      document.body.classList.toggle("has-scrolled-hero", window.scrollY > 140);
+      document.body.classList.toggle("has-scrolled-hero", window.scrollY > 180);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

@@ -1,80 +1,88 @@
 /**
- * ORAA DEVELOPERS — Editorial Company, Legacy, Approach & Leadership Data
+ * ORAA DEVELOPERS — Structured Company, Legacy, Philosophy & Leadership Data
  * Grounded strictly in verified facts from ORAA Developers Animated Profile Rev 2.
  */
 
 export const COMPANY_DATA = {
-  homeIntro: {
-    kicker: "Practice",
-    headline: "Architecture shaped by clarity and permanence.",
-    // Strictly under 50–60 words:
-    body: "Emerging from more than twenty-five years of construction experience associated with Akashdeep Construction Pvt. Ltd., ORAA Developers is an independent, design-led practice in Pune. We create thoughtful residential and commercial environments guided by architectural clarity, disciplined execution, and enduring material permanence.",
-  },
-
-  homeLegacy: {
-    kicker: "Construction Legacy",
-    headline: "Built on twenty-five years of discipline. Directed toward what comes next.",
-    body: "Rooted in the civil-engineering heritage of Akashdeep Construction Pvt. Ltd., ORAA unites seasoned execution with an independent, contemporary perspective—open to wider architectural horizons and built around transparent, accountable relationships.",
-    image: "assets/projects/casa-de-patio/balcony-detail.jpg",
-    imageAlt: "Warm exposed brickwork and cantilevered balcony soffits at Casa de Patio",
-  },
-
-  homePhilosophy: {
-    kicker: "Philosophy",
-    statement: "Design with purpose. Build with care. Deal with integrity.",
-  },
+  pillars: [
+    {
+      label: "01 · Experience",
+      title: "Over 25 Years of Construction Foundation",
+      copy: "Built on more than twenty-five years of civil engineering and real estate execution associated with Akashdeep Construction Pvt. Ltd.",
+    },
+    {
+      label: "02 · Design",
+      title: "Independent & Design-Led",
+      copy: "Contemporary architectural planning, tactile materiality, and spatial efficiency prioritised across residential and commercial work.",
+    },
+    {
+      label: "03 · Trust",
+      title: "Transparency & Quality Execution",
+      copy: "Straightforward documentation, engineering accountability, and enduring relationships with homebuyers, landowners, and consultants.",
+    },
+  ],
 
   about: {
     kicker: "About ORAA",
-    headline: "A new generation of architectural development, grounded in proven execution.",
+    headline: "An independent, design-led developer emerging from a 25-year construction lineage.",
+    summary:
+      "ORAA Developers represents the next chapter of a family construction foundation shaped by Akashdeep Construction Pvt. Ltd. With over twenty-five years of hands-on building experience behind its leadership, ORAA brings contemporary architectural ambition, disciplined engineering, and transparent execution to residential and commercial real estate in Pune and North Goa.",
     story: [
       "ORAA Developers marks the next chapter in a construction lineage shaped by Akashdeep Construction Pvt. Ltd. Carrying forward over twenty-five years of hands-on experience through its founder, ORAA was established as an independent practice with a clear architectural focus.",
-      "Where earlier decades forged deep civil-engineering fluency across Pune, ORAA steps forward with contemporary design sensibility, openness to international architectural ideas, and an unwavering attention to spatial proportion and construction detail.",
-      "Our long-term ambition is to build one million square metres of thoughtful homes—measuring progress not by volume alone, but by the quiet permanence of every building we leave behind.",
+      "Where earlier decades forged deep civil-engineering fluency across Pune, ORAA steps forward with contemporary design sensibility, openness to international architectural ideas, and disciplined attention to spatial proportion and construction execution.",
+      "Our long-term ambition is to build one million square metres of thoughtful homes—measuring progress by architectural clarity and the lasting reliability of every building we deliver.",
     ],
   },
 
+  legacy: {
+    kicker: "Our Legacy",
+    headline: "Built on civil-engineering rigour. Directed toward the next generation.",
+    body: "The transition from Akashdeep Construction Pvt. Ltd. to ORAA Developers preserves decades of technical discipline across residential and commercial construction while embracing a modern, design-conscious outlook. For landowners, investors, and homebuyers, ORAA combines seasoned site knowledge with an independent vision built for the decades ahead.",
+    image: "assets/projects/casa-de-patio/balcony-detail.jpg",
+    imageAlt: "Exposed brickwork and cantilevered balcony detailing at Casa de Patio",
+  },
+
   approach: {
-    kicker: "Our Approach",
-    headline: "Five principles that govern every drawing, material choice, and commitment.",
+    kicker: "Our Philosophy",
+    headline: "Five principles governing every drawing, material choice, and commitment.",
     principles: [
       {
         number: "01",
         title: "Architecture with intent.",
         description:
-          "We begin with climate, daylight, massing, and tactile materials rather than superficial ornament—crafting elevations and thresholds that age gracefully.",
+          "Intelligent space planning, natural daylight, and tactile materials that reduce wasted area and avoidable long-term maintenance.",
         image: "assets/projects/casa-de-patio/architectural-massing.jpg",
         alt: "Casa de Patio architectural massing in green terrain",
       },
       {
         number: "02",
-        title: "Intelligent planning.",
+        title: "Simplicity in execution.",
         description:
-          "Functional proportions and well-considered circulation eliminate wasted area, maximise natural ventilation, and lower long-term maintenance.",
+          "We handle technical complexity behind the scenes so spatial systems, schedules, and business dealings remain clear and straightforward.",
         image: "assets/hero/arch-11-jaali-light-interior.jpg",
         alt: "Interior corridor shaped by perforated screen daylight",
       },
       {
         number: "03",
-        title: "Quality in execution.",
+        title: "Continuous innovation.",
         description:
-          "Civil-engineering rigour guides every structural slab, masonry joint, and finish—bringing construction discipline to contemporary design.",
+          "Measured experimentation in construction methods, materials, and layouts to elevate everyday comfort, durability, and functional value.",
         image: "assets/projects/casa-de-patio/balcony-detail.jpg",
-        alt: "Close-up of brick masonry and crisp balcony soffit detailing",
+        alt: "Brick masonry and crisp balcony soffit detailing",
       },
       {
         number: "04",
-        title: "Transparency in relationships.",
+        title: "Ethical business practices.",
         description:
-          "We handle complexity behind the scenes so documentation, timelines, and client conversations remain straightforward, honest, and accountable.",
+          "Honesty, accountability, and clarity in every document, commitment, and conversation—non-negotiable principles across our practice.",
         image: "assets/projects/zephyr/brick-pavilion.jpg",
         alt: "Brick arched colonnade and landscaped pavilion (Zephyr — Associated Experience)",
       },
       {
         number: "05",
-        title: "A long-term perspective.",
+        title: "A customer-first perspective.",
         description:
-          "Guided by our ambition to shape one million square metres of enduring homes, every decision weighs how a building will serve residents decades from now.",
+          "Understanding expectations, honouring commitments, and building toward our long-term ambition of one million square metres of thoughtful homes.",
         image: "assets/hero/arch-08-circular-terrace-stair.jpg",
         alt: "Sculpted concrete staircase and circular terrace aperture",
       },
@@ -89,8 +97,8 @@ export const COMPANY_DATA = {
       credentials: "B.E. Civil",
       portrait: "assets/leadership/akash-pravin-mehta.jpg",
       bio: [
-        "With over 25 years of experience in construction and real estate, Akash brings civil-engineering rigour, architectural sensibility, and hands-on development leadership.",
-        "His work centres on intelligent planning, honest materiality, and the belief that lasting development is measured by the integrity behind every decision.",
+        "With over 25 years of experience in construction and real estate, Akash brings civil-engineering knowledge, architectural sensibility, and hands-on development leadership.",
+        "His philosophy centres on intelligent planning, construction quality, innovation, and transparent dealings—measuring every building by the integrity behind each decision.",
       ],
     },
     {
@@ -100,7 +108,7 @@ export const COMPANY_DATA = {
       credentials: "M.Com, Gemologist",
       portrait: "assets/leadership/sonali-akash-mehta.jpg",
       bio: [
-        "Sonali oversees finance and accounts, anchoring the organisation with financial discipline, operational clarity, and steady governance.",
+        "Sonali oversees finance and accounts, anchoring ORAA Developers with financial discipline, operational accountability, and long-term governance.",
       ],
     },
     {
@@ -117,7 +125,7 @@ export const COMPANY_DATA = {
 
   network: {
     disclaimer:
-      "External consultants and advisors who collaborate with ORAA Developers—reproduced as supplied, not as employees.",
+      "External architects, structural engineers, landscape designers, and legal advisors supporting ORAA's work—reproduced as supplied, not as employees.",
     groups: [
       {
         category: "Architects",

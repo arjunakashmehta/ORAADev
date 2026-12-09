@@ -1,142 +1,170 @@
 /**
  * ORAA DEVELOPERS — Homepage Hydration
- * Renders asymmetric featured projects spread & separated associated project.
+ * Populates Pillars, About ORAA, Our Developments (ORAA + Associated Zephyr),
+ * Our Legacy, Our Philosophy, and Leadership from centralized data modules.
  */
 
 import { PROJECTS_DATA } from "../data/projects.data.js";
 import { COMPANY_DATA } from "../data/company.data.js";
-import { renderArchitecturalPlate, renderProjectFigure } from "../components/plates.js";
+import { renderProjectFigure } from "../components/plates.js";
 import { initScrollReveals } from "./main.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  hydrateHomeIntro();
-  hydrateHomeFeatured();
-  hydrateHomeLegacy();
-  hydrateHomePhilosophy();
+  hydratePillars();
+  hydrateAbout();
+  hydrateDevelopments();
+  hydrateLegacy();
+  hydratePhilosophy();
+  hydrateLeadership();
   initScrollReveals();
 });
 
-function hydrateHomeIntro() {
-  const host = document.getElementById("home-intro-slot");
+function hydratePillars() {
+  const host = document.getElementById("home-pillars-slot");
   if (!host) return;
-  const { kicker, headline, body } = COMPANY_DATA.homeIntro;
   host.innerHTML = `
-    <div class="home-intro">
-      <div data-reveal>
+    <div class="pillars-grid">
+      ${COMPANY_DATA.pillars
+        .map(
+          (p, idx) => `
+        <div class="pillar-block" data-reveal data-reveal-delay="${idx}">
+          <div class="pillar-block__label">${p.label}</div>
+          <h2 class="pillar-block__title">${p.title}</h2>
+          <p class="pillar-block__copy">${p.copy}</p>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function hydrateAbout() {
+  const host = document.getElementById("home-about-slot");
+  if (!host) return;
+  const { kicker, headline, summary } = COMPANY_DATA.about;
+  host.innerHTML = `
+    <div class="arch-grid" style="align-items:start;">
+      <div class="span-5" data-reveal>
         <div class="kicker" style="margin-bottom:0.85rem;">${kicker}</div>
         <h2 class="h2">${headline}</h2>
       </div>
-      <div data-reveal data-reveal-delay="1">
-        <p class="lead">${body}</p>
-        <div style="margin-top:1.75rem;">
-          <a href="about/" class="text-action">About ORAA →</a>
-        </div>
+      <div class="span-7" data-reveal data-reveal-delay="1">
+        <p class="lead" style="margin-bottom:1.5rem;">${summary}</p>
+        <a href="about/" class="text-action">Read company overview →</a>
       </div>
     </div>
   `;
 }
 
-function hydrateHomeFeatured() {
-  const spread = document.getElementById("home-featured-spread");
+function hydrateDevelopments() {
+  const grid = document.getElementById("home-developments-grid");
   const assocSlot = document.getElementById("home-associated-slot");
-  if (!spread) return;
 
-  const casa = PROJECTS_DATA.find((p) => p.id === "casa-de-patio");
-  const secondary = PROJECTS_DATA.filter(
-    (p) => !p.isAssociatedFounderExperience && p.id !== "casa-de-patio"
-  );
-  const zephyr = PROJECTS_DATA.find((p) => p.id === "zephyr");
+  if (grid) {
+    const oraaProjects = PROJECTS_DATA.filter((p) => !p.isAssociatedFounderExperience);
+    grid.innerHTML = oraaProjects
+      .map((p, i) => renderProjectFigure(p, ".", { wide: i === 0 }))
+      .join("");
+  }
 
-  const primaryHtml = casa
-    ? `
-    <article class="featured-spread__primary" data-reveal>
-      <a href="${casa.url}" class="project-figure__media" aria-label="${casa.name}">
-        <img src="${casa.cardImage}" alt="${casa.name} — ${casa.shortLocation}" loading="lazy" />
-      </a>
-      <div class="project-figure__meta" style="padding-top:0;">
-        <div class="project-figure__tag">${casa.classification}</div>
-        <h3 class="project-figure__title" style="font-size:clamp(1.85rem, 2.8vw, 2.5rem);">
-          <a href="${casa.url}">${casa.name}</a>
-        </h3>
-        <div class="project-figure__loc">${casa.location}</div>
-        <p class="project-figure__summary">${casa.summary}</p>
-        <div style="margin-top:0.85rem;">
-          <a href="${casa.url}" class="text-action">View project →</a>
-        </div>
-      </div>
-    </article>
-  `
-    : "";
-
-  const secondaryHtml = secondary
-    .map(
-      (p) => `
-    <div class="featured-spread__half">
-      ${renderProjectFigure(p, ".")}
-    </div>
-  `
-    )
-    .join("");
-
-  spread.innerHTML = primaryHtml + secondaryHtml;
-
-  if (assocSlot && zephyr) {
+  if (assocSlot) {
+    const zephyr = PROJECTS_DATA.find((p) => p.isAssociatedFounderExperience);
+    if (!zephyr) return;
     assocSlot.innerHTML = `
-      <div class="associated-divider">
-        <div class="arch-grid" style="align-items:center;">
-          <div class="span-7" data-reveal>
-            <a href="${zephyr.url}" class="project-figure__media" aria-label="${zephyr.name}">
-              <img src="${zephyr.cardImage}" alt="${zephyr.name} — ${zephyr.shortLocation}" loading="lazy" />
-            </a>
+      <div class="associated-section">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="kicker" style="margin-bottom:0.65rem;">Founder’s Wider Experience</div>
+            <h3 class="h2">Associated Architectural Work</h3>
           </div>
-          <div class="span-5" data-reveal data-reveal-delay="1">
-            <div class="kicker" style="margin-bottom:0.75rem;">${zephyr.classification}</div>
-            <h3 class="h2" style="margin-bottom:0.4rem;">
-              <a href="${zephyr.url}">${zephyr.name}</a>
-            </h3>
-            <div class="project-figure__loc" style="margin-bottom:1rem;">${zephyr.location}</div>
-            <p class="prose" style="margin-bottom:1rem;">${zephyr.summary}</p>
-            <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:1.35rem;">
-              ${zephyr.disclosure}
-            </p>
-            <a href="${zephyr.url}" class="text-action">View architectural study →</a>
-          </div>
+          <a href="projects/#earlier-experience" class="text-action">View earlier project archive →</a>
+        </div>
+        <div class="developments-grid">
+          ${renderProjectFigure(zephyr, ".", { wide: true })}
         </div>
       </div>
     `;
   }
 }
 
-function hydrateHomeLegacy() {
+function hydrateLegacy() {
   const host = document.getElementById("home-legacy-slot");
   if (!host) return;
-  const { kicker, headline, body, image, imageAlt } = COMPANY_DATA.homeLegacy;
+  const { kicker, headline, body, image, imageAlt } = COMPANY_DATA.legacy;
 
   host.innerHTML = `
     <div class="legacy-split">
       <div class="legacy-split__visual" data-reveal>
-        <img src="${image}" alt="${imageAlt}" loading="lazy" />
+        <img src="${image}" alt="${imageAlt}" loading="lazy" decoding="async" />
       </div>
       <div data-reveal data-reveal-delay="1">
         <div class="kicker" style="margin-bottom:0.85rem;">${kicker}</div>
-        <h2 class="h2" style="margin-bottom:1.15rem;">${headline}</h2>
-        <p class="prose" style="margin-bottom:1.75rem;">${body}</p>
-        <a href="about/" class="text-action">Explore our lineage →</a>
+        <h2 class="h2" style="margin-bottom:1.1rem;">${headline}</h2>
+        <p class="prose" style="margin-bottom:1.65rem;">${body}</p>
+        <a href="about/#legacy" class="text-action">Explore our construction heritage →</a>
       </div>
     </div>
   `;
 }
 
-function hydrateHomePhilosophy() {
+function hydratePhilosophy() {
   const host = document.getElementById("home-philosophy-slot");
   if (!host) return;
-  const { kicker, statement } = COMPANY_DATA.homePhilosophy;
 
   host.innerHTML = `
-    <div class="philosophy-statement" data-reveal>
-      <div class="kicker">${kicker}</div>
-      <blockquote class="philosophy-statement__quote">“${statement}”</blockquote>
-      <a href="approach/" class="text-action">Our Approach →</a>
+    <div class="section-head" data-reveal>
+      <div>
+        <div class="kicker" style="margin-bottom:0.75rem;">${COMPANY_DATA.approach.kicker}</div>
+        <h2 class="h1">${COMPANY_DATA.approach.headline}</h2>
+      </div>
+      <a href="approach/" class="text-action">Explore our philosophy →</a>
+    </div>
+    <div class="principles-grid">
+      ${COMPANY_DATA.approach.principles
+        .map(
+          (item, idx) => `
+        <article data-reveal data-reveal-delay="${idx % 3}">
+          <div class="principle-card__num">${item.number}</div>
+          <h3 class="principle-card__title">${item.title}</h3>
+          <p class="principle-card__desc">${item.description}</p>
+        </article>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function hydrateLeadership() {
+  const host = document.getElementById("home-leadership-slot");
+  if (!host) return;
+
+  host.innerHTML = `
+    <div class="section-head" data-reveal>
+      <div>
+        <div class="kicker" style="margin-bottom:0.75rem;">Leadership</div>
+        <h2 class="h1">Experience guided by design and discipline.</h2>
+      </div>
+      <a href="about/#network" class="text-action">Professional network →</a>
+    </div>
+    <div class="leadership-spread">
+      ${COMPANY_DATA.leadership
+        .map(
+          (m, idx) => `
+        <article class="leader-portrait" data-reveal data-reveal-delay="${idx}">
+          <div class="leader-portrait__frame">
+            <img src="${m.portrait}" alt="${m.name} — ${m.role}" loading="lazy" decoding="async" />
+          </div>
+          <div class="leader-portrait__role">${m.role} · ${m.credentials}</div>
+          <h3 class="leader-portrait__name">${m.name}</h3>
+          <div class="leader-portrait__bio">
+            ${m.bio.map((b) => `<p>${b}</p>`).join("")}
+          </div>
+        </article>
+      `
+        )
+        .join("")}
     </div>
   `;
 }
