@@ -160,7 +160,7 @@ export const COMPANY_DATA = {
     {
       id: "sonali-akash-mehta",
       name: "Sonali Akash Mehta",
-      designation: "Co-Founder, ORAA Developers | Founder, Mehta Jewels",
+      designation: "Co-Founder | ORAA Developers",
       portrait: "assets/leadership/sonali-akash-mehta.jpg",
       bio: [
         "Sonali brings extensive business experience and financial acumen to ORAA Developers, contributing to its financial oversight and long-term growth. As the founder of Mehta Jewels, she has established a 26-year presence in Pune’s jewellery industry, reflecting a legacy built on trust, commitment and enduring business values.",
